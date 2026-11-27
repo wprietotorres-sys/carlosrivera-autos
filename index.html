@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carlos Rivera · Perumotor Arequipa</title>
+<meta name="description" content="Recorre el showroom, elige tu Volkswagen y su color, mira precios y calcula tu cuota. Te cotizo por WhatsApp: 979 716 170.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://carlosrivera-autos.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="Carlos Rivera · Perumotor Arequipa">
+<meta property="og:title" content="Carlos Rivera · Volkswagen en Perumotor, Arequipa">
+<meta property="og:description" content="Recorre el showroom, elige tu Volkswagen y su color, mira precios y calcula tu cuota. Te cotizo por WhatsApp: 979 716 170.">
+<meta property="og:url" content="https://carlosrivera-autos.pages.dev/">
+<meta property="og:image" content="https://carlosrivera-autos.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fotos/intro.webp" as="image" type="image/webp">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+@font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo.woff2) format("woff2")}</style>
+<style>
+/* VOICE a private showroom after hours: black, quiet, first person, few words
+   IDEA you walk the hall; each car waits under its own spotlight with its name lettered on the wall
+   PICTURE the dealer's own photos of each unit, cut out untouched, standing on a black mirror floor
+   COLOUR pure black, warm white ink #f4f1ea, hairlines #26262a; WhatsApp green only on the WhatsApp action
+   TYPE Archivo: wide and semibold for names, prices and titles; regular width for everything you operate
+   LAYOUT laptop: car left under the light, name and price set on the wall at right; phone: car, then text */
+:root{color-scheme:dark;--bg:#000;--p1:#0b0b0c;--p2:#121214;--line:#26262a;--ink:#f4f1ea;--mut:#98958e;--wa:#25d366;--serif:"Archivo","Arial Narrow",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(27px,3.5vw,44px)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(56px,8vw,112px)}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#000;font-weight:600;cursor:pointer;white-space:nowrap;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn.o{background:transparent;color:var(--ink);border-color:#4a4a50}
+.btn.o:hover{border-color:var(--ink)}
+.btn.wa{background:var(--wa);border-color:var(--wa);color:#03190b}
+.btn svg{width:19px;height:19px;flex:none}
+.lnk{font-weight:500;border-bottom:1px solid #5a5a60;padding-bottom:2px;min-height:44px;display:inline-flex;align-items:center}
+.lnk:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ico{width:46px;height:46px;flex:none;border-radius:50%;border:1px solid #4a4a50;background:transparent;cursor:pointer;display:grid;place-items:center}
+.ico svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.6}
+.ico:hover{border-color:var(--ink)}.ico.on{border-color:var(--wa)}.ico.on svg{stroke:var(--wa)}
+/* header + logo */
+header{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.78);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:18px;min-height:64px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:38px;height:38px;flex:none;fill:none;stroke:var(--ink);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.logo svg path{stroke-dasharray:120;stroke-dashoffset:0}
+.in .logo svg path{animation:draw 1.5s cubic-bezier(.6,0,.2,1) both}
+@keyframes draw{from{stroke-dashoffset:120}}
+.logo b{display:block;font:400 18px/1 var(--serif)}
+.logo span span{display:block;font-size:12.5px;color:var(--mut);white-space:nowrap;margin-top:3px}
+nav{display:flex;gap:2px;margin-left:auto}
+nav a{flex:none;padding:10px 13px;border-radius:999px;color:var(--mut);font-weight:500}
+nav a:hover{color:var(--ink)}
+/* the room */
+.room{position:relative;overflow:hidden;background:linear-gradient(#050506 0,#0f0f11 63.6%,#000 64%,#0b0b0c 66.5%,#000 100%)}
+.lights{position:absolute;left:0;right:0;pointer-events:none}
+.l1{top:8.5%;height:3px;background:repeating-linear-gradient(90deg,#fff6e6 0 17vw,transparent 17vw 27vw);background-position-x:calc(var(--x,0)*-62vw);opacity:.8}
+.l2{top:12.5%;height:2px;background:repeating-linear-gradient(90deg,#d8d0c0 0 11vw,transparent 11vw 18vw);background-position-x:calc(var(--x,0)*-36vw);opacity:.35}
+.tiles{position:absolute;inset:64% 0 0 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 25vw);background-position-x:calc(var(--x,0)*-100vw);pointer-events:none}
+.spot{position:absolute;inset:0;background:radial-gradient(ellipse 34% 78% at var(--sx,37%) 0,rgba(255,244,224,.17),rgba(255,244,224,.05) 55%,transparent 72%),radial-gradient(ellipse 30% 9% at var(--sx,37%) 82%,rgba(255,244,224,.13),transparent 70%);pointer-events:none}
+.carw{position:absolute;transform-origin:50% 100%;aspect-ratio:1.85}
+.carw>img{position:absolute;left:50%;width:calc(100%*var(--k,1));max-width:none;height:auto;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.carw>img:first-child{bottom:0;transform:translateX(-50%);z-index:1}
+.carw>.refl{top:98.6%;transform:translateX(-50%) scaleY(-1);opacity:.2;-webkit-mask-image:linear-gradient(to top,#000,transparent 34%);mask-image:linear-gradient(to top,#000,transparent 34%)}
+.lu>.refl{position:absolute;top:98.6%;left:0;width:100%;transform:scaleY(-1);opacity:.2;pointer-events:none;-webkit-mask-image:linear-gradient(to top,#000,transparent 34%);mask-image:linear-gradient(to top,#000,transparent 34%)}
+.carw::after{content:"";position:absolute;left:calc(50% - 49%*var(--k,1));right:calc(50% - 49%*var(--k,1));bottom:-3.5%;height:10%;background:radial-gradient(closest-side,#000,transparent);z-index:0}
+.shine{position:absolute;inset:0;z-index:2;pointer-events:none;-webkit-mask:var(--m) center/100% 100% no-repeat;mask:var(--m) center/100% 100% no-repeat;background:linear-gradient(105deg,transparent 43%,rgba(255,255,255,.5) 50%,transparent 57%) no-repeat;background-size:320% 100%;background-position:130% 0}
+.mstage .shine{animation:shine 2.1s .7s cubic-bezier(.4,0,.2,1) both}
+@keyframes shine{to{background-position:-70% 0}}
+.sign{position:absolute;font:400 clamp(50px,10.5vw,165px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.2);white-space:nowrap;user-select:none}
+.price{font:400 26px/1.1 var(--serif);white-space:nowrap}
+.price small{display:block;font:400 14px/1.4 "Archivo",sans-serif;color:var(--mut);margin-top:6px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.lab{font-size:14px;color:var(--mut);margin:0}
+/* hero: two rows of cars flank the aisle into the showroom */
+.hero{min-height:max(600px,calc(100svh - 65px));display:grid;align-items:start;--sx:50%;--fl:9.5%;--w:min(19vw,380px)}
+.hero>.wrap{width:100%}
+.htxt{position:relative;z-index:4;max-width:800px;margin-inline:auto;text-align:center;padding-block:clamp(26px,6.5vh,70px) 0;opacity:calc(1 - var(--hp,0)*1.5);transform:translateY(calc(var(--hp,0)*-40px))}
+.hero h1{font-size:clamp(30px,4.1vw,56px);line-height:1.04}
+.lead{font-size:18px;color:#cfcbc2;max-width:46ch;margin:18px auto 26px}
+.htxt .cta{justify-content:center}
+.lg{position:absolute;inset:0;pointer-events:none;z-index:2}
+.lg.l{transform:translateX(calc(var(--hp,0)*-18vw))}.lg.r{transform:translateX(calc(var(--hp,0)*18vw))}
+.lu{position:absolute;display:block;pointer-events:auto;width:calc(var(--w)*var(--k,1));bottom:var(--fl);filter:brightness(var(--br,1));transition:filter .3s}
+.lu:hover{filter:brightness(1.08)}
+.lg.l .lu{left:var(--x)}.lg.r .lu{right:var(--x)}
+.lu>img:first-child{width:100%;position:relative;z-index:1}
+.lu::after{content:"";position:absolute;left:3%;right:3%;bottom:-4%;height:11%;background:radial-gradient(closest-side,#000,transparent);z-index:0}
+.lu.a{--x:-2vw;z-index:3}
+.lu.b{--x:14.5vw;z-index:2}
+.lu.c{--x:30.5vw;z-index:1}
+.pre .lu,.pre .htxt>*,.pre .down{opacity:0}
+.in .lg.l .lu{animation:rollL 1.6s cubic-bezier(.16,1,.3,1) backwards}
+.in .lg.r .lu{animation:rollR 1.6s cubic-bezier(.16,1,.3,1) backwards}
+.in .lu.b{animation-delay:.17s}.in .lu.a{animation-delay:.34s}
+@keyframes rollL{from{transform:translateX(-80vw);filter:blur(8px) brightness(var(--br,1))}55%{filter:blur(0) brightness(var(--br,1))}}
+@keyframes rollR{from{transform:translateX(80vw);filter:blur(8px) brightness(var(--br,1))}55%{filter:blur(0) brightness(var(--br,1))}}
+.in .htxt>*,.in .down{animation:rise .9s .25s cubic-bezier(.2,.8,.2,1) backwards}.in .htxt>:nth-child(2){animation-delay:.37s}.in .htxt>:nth-child(3){animation-delay:.49s}.in .down{animation-delay:1.3s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.down{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;font-size:14px;color:var(--mut);display:flex;gap:10px;align-items:center;padding:10px;white-space:nowrap}
+.down i{width:1px;height:26px;background:linear-gradient(var(--ink),transparent)}
+.persp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:rgba(244,241,234,.07);stroke-width:1;vector-effect:non-scaling-stroke}
+.persp path{vector-effect:non-scaling-stroke}
+.tag{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translate(-50%,6px);z-index:5;white-space:nowrap;font-size:13px;color:var(--mut);background:rgba(0,0,0,.72);border:1px solid var(--line);border-radius:999px;padding:6px 13px;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tag b{font:400 14px/1 var(--serif);color:var(--ink);margin-right:8px}
+.lu:hover .tag,.lu:focus-visible .tag{opacity:1;transform:translate(-50%,0)}
+.zones{position:absolute;left:50%;bottom:calc(var(--fl) + min(11.4vw,228px) + 10px);transform:translateX(-50%);z-index:4;display:flex;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);opacity:calc(1 - var(--hp,0)*2)}
+.zones a{display:grid;gap:3px;padding:11px 20px 12px;text-align:center;white-space:nowrap}.zones a+a{border-left:1px solid var(--line)}
+.zones b{font:400 16px/1.1 var(--serif)}.zones span{font-size:12.5px;color:var(--mut)}
+.zones a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.pre .zones{opacity:0}.in .zones{animation:rise .9s 1.1s cubic-bezier(.2,.8,.2,1) backwards}
+::view-transition-group(car){animation-duration:.65s;animation-timing-function:cubic-bezier(.3,.75,.2,1)}
+::view-transition-old(car),::view-transition-new(car){height:100%;width:100%;object-fit:contain}
+::view-transition-old(root){animation:vout .28s cubic-bezier(.4,0,1,1) both}::view-transition-new(root){animation:vin .5s .12s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vout{to{opacity:0;transform:scale(.985)}}@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+/* intro: burnout, launch, and the page opens behind the car */
+.ov{position:fixed;inset:0;z-index:100;background:#000;overflow:hidden;clip-path:polygon(0 0,130% 0,100% 100%,0 100%)}
+.ov::before{content:"";position:absolute;left:0;right:0;top:70%;height:1px;background:linear-gradient(90deg,transparent,rgba(244,241,234,.28) 30%,rgba(244,241,234,.28) 70%,transparent)}
+.ov::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 50% at 50% 30%,rgba(255,244,224,.13),transparent 70%);pointer-events:none}
+.ov-id{position:absolute;left:0;right:0;top:max(18px,6vh);display:grid;justify-items:center;gap:10px;animation:rise 1s .2s both}
+.ov-id svg{width:50px;height:50px;fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ov-id svg path{stroke-dasharray:120;animation:draw 1.3s .25s cubic-bezier(.6,0,.2,1) both}
+.ov-id b{font:400 21px/1 var(--serif)}
+.ov-id span{font-size:13px;color:var(--mut)}
+.ov-car{position:absolute;left:50%;top:70%;width:min(60vw,62vh,640px);margin-left:calc(min(60vw,62vh,640px)/-2);transform:translateY(-94%);animation:ovgo .62s 1.55s cubic-bezier(.6,0,.9,.35) forwards}
+.ov-car .rig{position:relative;animation:shake .09s .45s 12 linear,squat .5s 1.15s cubic-bezier(.3,0,.2,1) forwards;transform-origin:22% 92%}
+.ov-car img{width:100%;display:block;height:auto}
+.ov-car .sharp{animation:fadeo .16s 1.55s forwards}
+.ov-car .blur{position:absolute;left:-14.55%;top:0;width:129.1%;max-width:none;opacity:0;animation:fadei .16s 1.55s forwards}
+.ov-car .gl{position:absolute;left:4%;right:6%;bottom:-5%;height:12%;background:radial-gradient(closest-side,rgba(0,0,0,.9),transparent)}
+.smk{position:absolute;left:84%;top:57%;width:17%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(240,238,232,.62),rgba(240,238,232,.22) 55%,transparent);filter:blur(4px);opacity:0;animation:puff 1.5s var(--d) cubic-bezier(.2,.6,.3,1) both}
+.smoke{position:absolute;inset:0;filter:url(#fsm)}
+.haze{position:absolute;left:70%;top:70%;width:120%;height:26%;border-radius:50%;background:radial-gradient(closest-side,rgba(240,238,232,.3),transparent);filter:blur(14px);transform-origin:0 50%;opacity:0;animation:haze 1.9s .5s cubic-bezier(.2,.6,.3,1) both}
+@keyframes haze{0%{opacity:0;transform:scaleX(.15)}45%{opacity:1}100%{opacity:0;transform:scaleX(1)}}
+@keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.3)}16%{opacity:var(--o,.95)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(var(--s))}}
+.stk{position:absolute;left:-20%;right:-20%;height:1px;top:var(--t);background:linear-gradient(90deg,transparent,rgba(244,241,234,.75) 45%,transparent);opacity:0;animation:stk .5s var(--d) cubic-bezier(.3,0,.2,1) both}
+@keyframes stk{0%{opacity:0;transform:translateX(45%) scaleX(.2)}35%{opacity:.8}100%{opacity:0;transform:translateX(-45%) scaleX(1)}}
+@keyframes ovin{from{opacity:0}}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(1.2px,-.8px)}75%{transform:translate(-1.1px,.7px)}}
+@keyframes squat{to{transform:rotate(1.1deg)}}
+@keyframes ovgo{to{transform:translate(-190vw,-94%)}}
+@keyframes fadeo{to{opacity:0}}@keyframes fadei{to{opacity:1}}
+.ov.out{animation:wipe .7s cubic-bezier(.65,0,.2,1) forwards}
+@keyframes wipe{to{clip-path:polygon(0 0,0 0,-30% 100%,0 100%)}}
+.skip{position:absolute;right:18px;bottom:18px;z-index:2;background:none;border:1px solid var(--line);color:var(--mut);border-radius:999px;padding:10px 18px;font:inherit;font-size:14px;cursor:pointer}
+.skip:hover{color:var(--ink);border-color:var(--ink)}
+.ov:not(.go) .ov-car,.ov:not(.go) .ov-car *,.ov:not(.go) .stk{animation-play-state:paused}
+.gate{position:absolute;left:0;right:0;top:calc(70% + 30px);z-index:3;display:grid;justify-items:center;gap:6px;transition:opacity .3s;animation:rise .9s .5s both}
+.ov.go .gate{opacity:0;pointer-events:none}
+.gate .btn{background:var(--ink);color:#000;border:0;font:inherit;font-weight:600;font-size:17px;padding:15px 28px;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.gate .btn:hover{background:#fff}
+.gsk{background:none;border:0;color:var(--mut);font:inherit;font-size:14px;padding:10px 14px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.gsk:hover{color:var(--ink)}
+.hear{background:none;border:0;color:var(--mut);font:inherit;font-size:15px;display:inline-flex;gap:8px;align-items:center;cursor:pointer;padding:10px 12px;margin-top:8px;border-radius:999px}
+.hear:hover,.hear.on{color:var(--ink)}
+html.lock,html.lock body{overflow:hidden}
+.hero .l1{top:2.2%}.hero .l2{top:4.4%;display:none}
+/* hall */
+.view{position:sticky;top:0;height:100svh}
+.track{position:absolute;inset:0 auto 0 0;display:flex;will-change:transform}
+.bay{position:relative;height:100%}
+.bay .sign{left:50%;top:calc(64px + 8%);transform:translateX(calc(-50% + var(--d,0)*24vw))}
+.bay .carw{left:37%;bottom:17%;width:min(58vw,880px,calc(47svh*1.85));transform:translateX(calc(-50% + var(--d,0)*-8vw)) scale(calc(1 - var(--a,0)*.16))}
+.info{position:absolute;right:max(4vw,calc(50vw - 600px));bottom:19%;width:min(340px,28vw);display:grid;gap:14px;pointer-events:none;z-index:3}
+.info>*{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.bay.cur .info>*{opacity:1;transform:none}.bay.cur .info>:nth-child(2){transition-delay:.06s}.bay.cur .info>:nth-child(3){transition-delay:.12s}.bay.cur .info>:nth-child(4){transition-delay:.18s}.bay.cur .info>:nth-child(5){transition-delay:.24s}.bay.cur .info>:nth-child(6){transition-delay:.3s}
+.bay .spot{opacity:calc(1 - var(--a,0)*1.15)}
+.bay.cur .info{pointer-events:auto}
+.info h3{font-size:clamp(32px,3.3vw,46px)}
+.info p{margin:0}
+.info .price{border-top:1px solid #3a3a40;padding-top:14px}
+.zsign{position:absolute;left:max(4vw,calc(50vw - 600px));top:calc(64px + 5%);padding:10px 16px 12px;background:#000;border:1px solid #3a3a40;z-index:2;transform:translateX(calc(var(--d,0)*10vw))}
+.zsign::before,.zsign::after{content:"";position:absolute;bottom:100%;width:1px;height:100vh;background:#3a3a40}
+.zsign::before{left:16px}.zsign::after{right:16px}
+.zsign b{display:block;font:400 19px/1.1 var(--serif)}
+.zsign span{font-size:13px;color:var(--mut)}
+.pillar{position:absolute;top:0;bottom:22%;left:0;width:7vw;margin-left:-3.5vw;background:linear-gradient(90deg,#000,#141416 46%,#050506);border-inline:1px solid #222226;z-index:4;will-change:transform;pointer-events:none}
+.pillar::after{content:"";position:absolute;left:-40%;right:-40%;top:100%;height:12px;background:#060607;border:1px solid #222226}
+.tabs{position:absolute;top:78px;left:50%;transform:translateX(-50%);display:flex;gap:4px;z-index:6;padding:4px;background:rgba(0,0,0,.72);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(8px)}
+.tabs button{min-height:38px;padding:0 16px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-weight:500;color:var(--mut);white-space:nowrap}
+.tabs button.on{background:var(--ink);color:#000}
+.hud{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;width:min(520px,calc(100% - 32px))}
+.hud div{flex:1;font-size:14px;color:var(--mut);text-align:center}
+.hud div b{color:var(--ink);font-weight:500}
+.bar{display:block;height:1px;background:#3a3a40;margin-top:9px}
+.bar i{display:block;height:1px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.flat .view{position:static;height:auto}.flat .track{position:static;flex-direction:column;width:auto!important;transform:none!important}
+.flat .bay{flex:none!important;height:auto;min-height:640px}.flat .pillar,.flat .hud,.flat .tabs{display:none}.flat .info>*{opacity:1;transform:none}
+/* price list */
+.plist h3{font:500 14px "Archivo",sans-serif;color:var(--mut);letter-spacing:0;margin:34px 0 6px}
+.prow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,2.2fr) auto auto;gap:6px 28px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line)}
+.prow:hover .pn{font-style:italic}
+.pn{font:400 21px/1.1 var(--serif)}
+.pt{color:var(--mut);font-size:15px}
+.pp{font:400 19px/1 var(--serif);white-space:nowrap;text-align:right}
+.pc{color:var(--mut);font-size:14px;white-space:nowrap;text-align:right;min-width:9.5em}
+/* quote + about */
+.quote{background:var(--p1);border-block:1px solid var(--line)}
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:36px}
+.qcol{display:grid;gap:20px;align-content:start}
+label.f,.f{display:block;font-size:14px;color:var(--mut);margin-bottom:7px}
+input[type=text],input[type=tel],select{width:100%;min-width:0;min-height:50px;padding:0 14px;border:1px solid #3a3a40;border-radius:10px;background:#000;color:inherit;font:inherit;font-size:16px}
+input::placeholder{color:#6d6d75}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1;min-height:48px;padding:0 12px;border-radius:10px;border:1px solid #3a3a40;background:#000;cursor:pointer;font-weight:500;white-space:nowrap}
+.seg button.on{background:var(--ink);color:#000;border-color:var(--ink)}
+input[type=range]{width:100%;accent-color:#f4f1ea;height:34px;margin:0}
+.rl{display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.rl b{color:var(--ink);font-weight:500}
+.res{border-top:1px solid #3a3a40;padding-top:18px}
+.res .big{font:400 clamp(42px,5.2vw,64px)/1 var(--serif);white-space:nowrap}
+.res p{margin:8px 0 0;color:var(--mut);font-size:14px}
+.qwarn{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border:1px solid rgba(232,184,92,.55);border-left:4px solid #e8b85c;border-radius:12px;background:rgba(232,184,92,.09)}
+.qwarn>b{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e8b85c;color:#000;font-weight:700;font-size:15px}
+.qwarn strong{display:block;color:#f3d08a;font-size:16px;margin-bottom:4px}
+.qwarn span{display:block;color:var(--ink);font-size:14.5px;line-height:1.5}
+.chk{display:flex;gap:10px;align-items:center;cursor:pointer;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--wa)}
+.me{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.me .logo svg{width:72px;height:72px;stroke-width:1.4}
+.stat{display:flex;gap:36px;flex-wrap:wrap;border-block:1px solid var(--line);padding-block:18px;margin-block:24px}
+.stat b{display:block;font:400 24px/1.1 var(--serif)}
+.stat span{font-size:14px;color:var(--mut)}
+.how{list-style:none;margin:0;padding:0;counter-reset:s}
+.how li{counter-increment:s;display:grid;grid-template-columns:54px minmax(0,1fr);padding:20px 0;border-top:1px solid var(--line)}
+.how li::before{content:counter(s);font:400 26px/1 var(--serif);color:var(--mut)}
+.how h3{font-size:21px;margin-bottom:6px}
+.how p{margin:0;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding-block:44px 104px}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
+.legal{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:#7d7a74;max-width:100ch}
+details{margin-top:14px;font-size:13px;color:#7d7a74}
+details summary{cursor:pointer;min-height:32px}
+details a{text-decoration:underline}
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.6);min-height:54px;transition:opacity .25s,transform .25s}
+.inq .fab{opacity:0;pointer-events:none;transform:translateY(14px)}
+/* model page */
+.back{display:inline-flex;gap:8px;align-items:center;color:var(--mut);min-height:44px;font-weight:500}
+.back:hover{color:var(--ink)}
+.mgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3.4vw,52px);align-items:start;margin-top:8px}
+.mstage{position:relative;aspect-ratio:10/7;border:1px solid var(--line);--sx:50%}
+.mstage .l1{top:5%}.mstage .sign{left:50%;top:9%;transform:translateX(-50%);font-size:clamp(34px,7vw,96px)}
+.mstage .carw{left:50%;bottom:17%;width:90%;transform:translateX(-50%)}
+.minfo{display:grid;gap:24px}
+.minfo h1{font-size:clamp(38px,4.8vw,64px)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 24px;margin:0}
+.facts div{border-top:1px solid var(--line);padding:12px 0}
+.facts dt{font-size:13px;color:var(--mut)}
+.facts dd{margin:2px 0 0;font-weight:500}
+.vers{list-style:none;margin:0;padding:0}
+.vers li{display:grid;gap:2px;padding:11px 0;border-top:1px solid var(--line)}
+.vers b{font-weight:500}
+.vers span{font-size:14px;color:var(--mut)}
+.hi{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hi li{display:flex;gap:10px}
+.hi svg{flex:none;width:18px;height:18px;margin-top:3px;stroke:var(--ink);fill:none;stroke-width:2}
+.pn2{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:20px;border-top:1px solid var(--line)}
+.pn2 a{color:var(--mut);min-height:44px;display:flex;align-items:center;font:400 19px var(--serif)}
+.pn2 a:hover{color:var(--ink)}
+[hidden]{display:none!important}
+@media (max-width:900px){
+ .bay .carw{left:50%;bottom:calc(46% + 6px);width:min(96vw,560px,calc(29svh*1.5));aspect-ratio:1.5}.bay .carw>img,.mstage .carw>img{width:calc(100%*min(1,var(--k,1)*1.2))}.bay .carw>.refl{display:none}.bay .sign{top:calc(64px + 12%)}.bay .spot{--sx:50%}
+ .info{left:0;right:0;bottom:0;width:auto;padding:14px 16px 84px;gap:9px;background:linear-gradient(transparent,#000 22%)}.info h3{font-size:29px}.info .lab{display:none}.info .price{font-size:22px;padding-top:10px}
+ .zsign{top:auto;bottom:calc(45% + min(54vw,330px));left:16px;padding:6px 12px 8px}.zsign b{font-size:16px}
+ .hero{min-height:max(640px,calc(100svh - 110px))}.htxt{padding-top:30px}.lead{font-size:17px}.hero{--w:40vw;--fl:11%}.lu.a{--x:-8vw}.lu.b{--x:18vw}.lu.c{display:none}.zones,.tag{display:none}.ov-car{width:min(88vw,62vh);margin-left:calc(min(88vw,62vh)/-2)}
+ .mgrid,.qgrid,.me{grid-template-columns:minmax(0,1fr)}
+ .prow{grid-template-columns:minmax(0,1fr) auto}.pt{display:none}.pc{grid-column:2}.pn{grid-row:span 2;align-self:center}
+}
+@media (max-width:640px){.hd{flex-wrap:wrap;gap:0 10px;padding-top:6px}.hd>.btn{display:none}.hd .logo{flex:1}.hd>.ico{order:1;width:40px;height:40px}nav{order:2;margin:0 -10px;flex:1 0 100%;overflow-x:auto}.hd .logo span span{overflow:hidden;text-overflow:ellipsis;max-width:62vw}nav a{padding:9px 10px}.tabs{top:108px}.bay .sign{top:calc(110px + 10%)}.hero .lights{display:none}.down{font-size:13px;bottom:6px}.fab span{display:none}.fab{padding:0;width:56px;border-radius:50%}.hud{left:16px;transform:none;width:calc(100% - 100px)}.ft .logo span span{white-space:normal}}
+@media (max-height:700px){.zones{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.in .logo svg path,.shine,.info>*,.in .lu,.in .htxt>*,.in .down,.in .zones{animation:none}.htxt,.lg{opacity:1;transform:none!important}.ov{display:none}}
+
+/* type: one family, the display cut is wide and semibold */
+h1,h2,h3,.logo b,.price,.tag b,.zones b,.ov-id b,.zsign b,.pn,.pp,.res .big,.stat b,.how li::before,.pn2 a{font-stretch:116%;font-weight:600;letter-spacing:-.022em}
+.sign{font-stretch:125%;font-weight:700;text-transform:uppercase;letter-spacing:.01em}
+.lab,.zsign span,.cn{font-stretch:108%}
+.price small,.res p{font-stretch:100%;font-weight:400;letter-spacing:0}
+.price small{white-space:normal}
+/* colours: every dot is a real unit photographed at the dealer */
+.colr{display:grid;gap:8px}
+.cn{margin:0;font-size:14px;color:var(--mut)}.cn b{color:var(--ink);font-weight:600}
+.sw{display:flex;flex-wrap:wrap;gap:4px;margin-left:-6px}
+.sw button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.sw button::before{content:"";width:28px;height:28px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 -6px 10px rgba(0,0,0,.28);transition:transform .2s}
+.sw button:hover::before{transform:scale(1.1)}
+.sw button.on{box-shadow:inset 0 0 0 2px var(--ink)}
+.sw button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+/* angle viewer: drag across the real photos of the selected colour */
+.mleft{position:sticky;top:84px;display:grid;gap:12px}
+.mstage{container-type:inline-size}.mstage .sign{font-size:11.5cqw!important}
+#stage{touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage.grab{cursor:grabbing}
+#stage:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.spb{position:absolute;top:50%;margin-top:-23px;z-index:5;background:rgba(0,0,0,.6)}
+.spb.l{left:10px}.spb.r{right:10px}
+.spbar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 12px;font-size:13px;color:var(--mut);background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.dots{display:flex;gap:6px}.dots i{width:7px;height:7px;border-radius:50%;background:#4a4a50}.dots i.on{background:var(--ink)}
+.sph{display:inline-flex;align-items:center;gap:6px}
+.spv{margin:0;font-size:13px;color:var(--mut)}
+.vers .vc{color:#b9b5ac}
+/* real photos strip and enlarged view */
+.gal{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.gal h2{font-size:clamp(24px,2.6vw,34px)}
+.gs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px calc(max(4vw,16px)*-1) 0;padding:0 max(4vw,16px) 10px;scrollbar-width:thin}
+.gi{flex:0 0 min(78vw,420px);scroll-snap-align:center;border:1px solid var(--line);background:var(--p1);padding:0;cursor:zoom-in;border-radius:10px;overflow:hidden;text-align:left;color:inherit}
+.gi img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gi span{display:block;padding:10px 12px;font-size:14px;color:var(--mut)}
+#lb{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.94);display:grid;grid-template-rows:minmax(0,1fr) auto;place-items:center;padding:56px 12px 18px;gap:10px}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
+#lb p{margin:0;color:var(--mut);font-size:14px}
+#lbx{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.6)}
+@media (max-width:900px){
+ .mleft{position:static}.mstage{aspect-ratio:5/4}.mstage .carw{width:96%;bottom:19%;aspect-ratio:1.5}
+ .info{padding-bottom:78px}.info .mut{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px}
+ .info .colr{gap:2px}.info .sw button{width:40px;height:40px}
+ .spb{width:42px;height:42px;margin-top:-21px}.sph{display:none}
+ .minfo{gap:20px}.gal{margin-top:40px}
+ .stat{gap:20px 28px}
+}
+@media (max-width:640px){body{font-size:16px}.band{padding-block:48px}.qcol{gap:18px}.two{gap:10px}.res .big{font-size:44px}.pn2 a{font-size:16px}.minfo .price{font-size:25px!important}.minfo .price small{white-space:normal}.cta .btn{flex:1 1 auto}.me .cta .btn,.minfo .cta .btn{flex:1 1 100%}}
+@media (max-width:420px){.two{grid-template-columns:1fr}.seg{gap:6px}.seg button{padding-inline:6px;font-size:14px}}
+
+/* ---- motion layer: the car moves through CSS variables so GSAP never fights the layout transforms */
+.carw{--tx:0%;--sx:1;--op:1;--bl:0px;--kick:0}
+.carw>img{translate:var(--tx) 0;scale:var(--sx) 1}
+.carw>img:first-child{opacity:var(--op)}
+.carw.mv>img:first-child{filter:blur(var(--bl))}
+.carw>.refl{opacity:calc(.2*var(--op))}
+/* turntable: a lit ring lying on the floor under the wheels */
+.disc{position:absolute;left:50%;bottom:2%;width:calc(108%*var(--k,1));aspect-ratio:1;transform:translate(-50%,50%) scaleY(.15);border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(255,246,228,.075),rgba(255,246,228,.02) 78%,transparent 80%)}
+.disc b{position:absolute;inset:0;border-radius:50%;rotate:calc(var(--kick)*1deg);background:conic-gradient(rgba(255,246,228,.05),rgba(255,246,228,.75) 35deg,rgba(255,246,228,.05) 90deg,rgba(255,246,228,.05) 180deg,rgba(255,246,228,.4) 215deg,rgba(255,246,228,.05) 270deg,rgba(255,246,228,.05));-webkit-mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px));mask:radial-gradient(closest-side,transparent calc(100% - 9px),#000 calc(100% - 8px))}
+@keyframes turn{to{transform:rotate(360deg)}}
+.bay.cur .disc b,.mstage .disc b{animation:turn 26s linear infinite}
+.carw::after{display:none}
+.mstage .carw{transform:translateX(calc(-50% + var(--px,0)*-1.3%))}
+.mstage .sign{transform:translateX(calc(-50% + var(--px,0)*2.6%))}
+/* ---- calmer information */
+.info .lab{display:none}
+.mdesc{margin:14px 0 0;font-size:18px;max-width:38ch}
+.minfo{gap:26px}
+.minfo .price{font-size:30px}
+.facts{display:block}
+.facts div{display:flex;justify-content:space-between;align-items:baseline;gap:22px;padding:12px 0;border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--mut);flex:none}
+.facts dd{margin:0;text-align:right;font-weight:500}
+.facts.key{border-bottom:0}
+.acc{border-bottom:1px solid var(--line)}
+.acc details{margin:0;border-top:1px solid var(--line);font-size:inherit;color:inherit}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;font-weight:600;font-stretch:110%}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+.acc details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.acc summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.acc details>:last-child{margin-bottom:20px}
+.acc .facts div:first-child,.acc .vers li:first-child{border-top:0;padding-top:2px}
+.acc .hi{margin-bottom:14px}.acc .vers{margin-bottom:12px}
+.note{margin:0;font-size:13px;color:var(--mut)}
+.spbar{font-variant-numeric:tabular-nums}
+footer details{margin-top:6px}
+footer details p{margin:10px 0 0;max-width:100ch}
+.legal{border-top:0;padding-top:0}
+@media (max-width:900px){
+ #mview{padding-top:6px!important}
+ .mleft,.minfo{display:contents}
+ .mgrid{gap:0;row-gap:18px;margin-top:0}
+ .minfo>div:first-child{order:1}.minfo .lab{display:none}.minfo h1{margin-top:0!important}
+ .mstage{order:2;margin-inline:calc(max(4vw,16px)*-1);aspect-ratio:1/.96;border-inline:0}
+ .spv{order:3;margin-top:-6px}.mleft .colr{order:4}.minfo .price{order:5;margin-top:6px}.minfo .cta{order:6}.facts.key{order:7;margin-top:8px}.acc{order:8}.minfo>.note{order:9}
+ .mstage .carw{width:100%;bottom:23%;aspect-ratio:1.4}
+ .mstage .carw>img{width:calc(100%*min(1,var(--k,1)*1.24))}
+ .mstage .sign{font-size:16cqw!important;top:7%}
+ .minfo h1{font-size:44px}.mdesc{font-size:16px;margin-top:8px}
+ .minfo .cta{display:grid;gap:4px}.minfo .cta .lnk{justify-self:center;border-bottom:0;color:var(--mut)}
+ .facts div{padding:13px 0}.facts dd{font-size:16px}
+ .info .mut{display:none}
+ .info{gap:10px;padding-bottom:78px}
+ .bay .carw{bottom:calc(40% + 10px);width:min(95vw,600px,calc(36svh*1.5))}
+ .bay .carw>img{width:calc(100%*min(1,var(--k,1)*1.22))}
+ .zsign{bottom:calc(40% + min(60vw,350px))}
+ .gs{margin-top:16px}.gi{flex-basis:84vw}
+ .fic .fab{display:none}
+}
+@media (prefers-reduced-motion:reduce){.disc b{animation:none}}
+</style>
+</head>
+<body class="pre">
+<div class="ov" id="ov" hidden>
+  <div class="ov-id"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 13.5A11 11 0 1 0 21 34.5"/><path d="M27 35V13h6.5a6.2 6.2 0 0 1 0 12.4H27m7 0L41 35"/></svg><b>Carlos Rivera</b><span>Volkswagen en Perumotor, Arequipa</span></div>
+  <i class="stk" style="--t:52%;--d:1.62s"></i><i class="stk" style="--t:58%;--d:1.7s"></i><i class="stk" style="--t:63%;--d:1.66s"></i><i class="stk" style="--t:47%;--d:1.76s"></i>
+  <div class="ov-car" aria-hidden="true"><div class="rig"><i class="gl"></i><img class="sharp" src="fotos/intro.webp" alt="" width="1100" height="449"><img class="blur" src="fotos/intro-blur.webp" alt="">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="fsm" x="-60%" y="-60%" width="220%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".014 .02" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="90" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="5"/></filter></svg><div class="smoke"><i class="haze"></i><i class="smk" style="--d:0.42s;--tx:205%;--ty:-48%;--s:3.7;--o:0.66"></i><i class="smk" style="--d:0.49s;--tx:88%;--ty:-103%;--s:4.3;--o:0.92"></i><i class="smk" style="--d:0.57s;--tx:149%;--ty:-19%;--s:2.7;--o:0.78"></i><i class="smk" style="--d:0.65s;--tx:163%;--ty:-33%;--s:4.2;--o:0.67"></i><i class="smk" style="--d:0.72s;--tx:103%;--ty:-67%;--s:4.4;--o:0.82"></i><i class="smk" style="--d:0.79s;--tx:71%;--ty:-111%;--s:2.6;--o:0.72"></i><i class="smk" style="--d:0.87s;--tx:108%;--ty:-84%;--s:3.7;--o:0.81"></i><i class="smk" style="--d:0.95s;--tx:197%;--ty:-56%;--s:2.7;--o:0.82"></i><i class="smk" style="--d:1.02s;--tx:136%;--ty:-105%;--s:2.7;--o:0.86"></i><i class="smk" style="--d:1.09s;--tx:70%;--ty:-62%;--s:4.0;--o:0.81"></i><i class="smk" style="--d:1.17s;--tx:200%;--ty:-129%;--s:4.3;--o:0.79"></i><i class="smk" style="--d:1.24s;--tx:193%;--ty:-73%;--s:4.9;--o:0.86"></i><i class="smk" style="--d:1.32s;--tx:164%;--ty:-30%;--s:4.2;--o:0.81"></i><i class="smk" style="--d:1.40s;--tx:215%;--ty:-124%;--s:3.3;--o:0.94"></i><i class="smk" style="--d:1.47s;--tx:100%;--ty:-141%;--s:3.7;--o:0.88"></i><i class="smk" style="--d:1.54s;--tx:117%;--ty:-135%;--s:3.7;--o:0.94"></i><i class="smk" style="--d:1.62s;--tx:79%;--ty:-90%;--s:3.5;--o:0.76"></i></div></div></div>
+  <div class="gate"><button type="button" class="btn" id="go"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Entrar al showroom</button><button type="button" class="gsk" id="skip">Entrar sin sonido</button></div>
+</div>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#inicio" aria-label="Carlos Rivera, inicio">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 13.5A11 11 0 1 0 21 34.5"/><path d="M27 35V13h6.5a6.2 6.2 0 0 1 0 12.4H27m7 0L41 35"/></svg>
+      <span><b>Carlos Rivera</b><span>Asesor Volkswagen en Perumotor, Arequipa</span></span>
+    </a>
+    <nav aria-label="Principal">
+      <a href="#modelos">Showroom</a>
+      <a href="#precios">Precios</a>
+      <a href="#cotizar">Cotizar</a>
+      <a href="#asesor">Sobre mí</a>
+    </nav>
+    <button type="button" class="ico" id="snd" aria-pressed="false" aria-label="Música de fondo" title="Música de fondo"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></button>
+    <a class="btn wa" id="hwa" data-wa="Hola Carlos, vi tu página y quiero información sobre un Volkswagen." target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 19z"/></svg>WhatsApp</a>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero room" id="inicio">
+    <div class="spot"></div><div class="lights l1"></div><svg class="persp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 64L-30 100M50 64L8 100M50 64L32 100M50 64L68 100M50 64L92 100M50 64L130 100"/></svg>
+    <div class="lg l"><a class="lu c" href="#jetta" data-ci="0" style="--k:0.92"><img src="fotos/jetta-2.webp" alt="Volkswagen Jetta" width="1500" height="1040"><img class="refl" src="fotos/jetta-2.webp" alt="" aria-hidden="true"></a><a class="lu b" href="#polo" data-ci="0" style="--k:0.90"><img src="fotos/polo-4.webp" alt="Volkswagen Polo" width="1306" height="930"><img class="refl" src="fotos/polo-4.webp" alt="" aria-hidden="true"></a><a class="lu a" href="#nivus" data-ci="0" style="--k:1.03"><img src="fotos/nivus-4.webp" alt="Volkswagen Nivus" width="1500" height="938"><img class="refl" src="fotos/nivus-4.webp" alt="" aria-hidden="true"></a></div>
+    <div class="lg r"><a class="lu c" href="#amarok" data-ci="1" style="--k:1.04"><img src="fotos/amarok-8.webp" alt="Volkswagen Amarok" width="1183" height="689"><img class="refl" src="fotos/amarok-8.webp" alt="" aria-hidden="true"></a><a class="lu b" href="#tera" data-ci="1" style="--k:1.04"><img src="fotos/tera-6.webp" alt="Volkswagen Tera" width="1118" height="678"><img class="refl" src="fotos/tera-6.webp" alt="" aria-hidden="true"></a><a class="lu a" href="#tiguan" data-ci="0" style="--k:0.95"><img src="fotos/tiguan-1.webp" alt="Volkswagen Tiguan" width="1168" height="788"><img class="refl" src="fotos/tiguan-1.webp" alt="" aria-hidden="true"></a></div>
+    <div class="wrap">
+      <div class="htxt">
+        <h1>Tu próximo Volkswagen está en Arequipa</h1>
+        <p class="lead">Soy Carlos Rivera, tu asesor Volkswagen en Perumotor. Recorre el showroom, elige modelo y color, y te preparo tu cotización por WhatsApp, al contado o en cuotas.</p>
+        <div class="cta"><a class="btn wa" data-wa="Hola Carlos, quiero información sobre un Volkswagen." target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 19z"/></svg>Escríbeme por WhatsApp</a><a class="btn o" href="#modelos">Recorrer el showroom</a></div>
+        <div><button type="button" class="hear" id="hear"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Escuchar la bienvenida</span></button></div>
+      </div>
+    </div>
+    <a class="down" href="#modelos"><i></i>Baja para entrar al showroom</a>
+  </section>
+
+  <section class="hall" id="modelos" aria-label="Showroom: modelos Volkswagen">
+    <div class="view room" id="view">
+      <div class="lights l1"></div><div class="lights l2"></div><div class="tiles"></div>
+      <div class="track" id="track"></div>
+      <div id="pillars"></div>
+      <div class="tabs" id="tabs" role="group" aria-label="Zonas del showroom"></div>
+      <div class="hud"><button type="button" class="ico" id="prev" aria-label="Auto anterior"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><div><span id="hudt"></span><span class="bar"><i></i></span></div><button type="button" class="ico" id="next" aria-label="Auto siguiente"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button></div>
+    </div>
+  </section>
+
+  <section class="band wrap plist" id="precios">
+    <h2>Lista de precios</h2>
+    <p class="mut" style="margin:14px 0 0;max-width:58ch">Precio «desde» de cada modelo y su cuota mensual aproximada con 20% de inicial a 60 meses. Toca un modelo para ver su ficha.</p>
+    <p class="mut" id="tcn" style="margin:8px 0 0;font-size:14px"></p>
+    <div id="plist"></div>
+  </section>
+
+  <section class="band quote" id="cotizar">
+    <div class="wrap">
+      <h2>Cotiza en un minuto</h2>
+      <p class="mut" style="margin:14px 0 0;max-width:58ch">Elige modelo y forma de pago para ver una cuota aproximada. Déjanos tus datos y te contactamos de inmediato con el cálculo exacto.</p>
+      <div class="qgrid">
+        <div class="qcol">
+          <div class="two">
+            <div><label class="f" for="qmodel">Modelo</label><select id="qmodel"></select></div>
+            <div><label class="f" for="qver">Versión</label><select id="qver"></select></div>
+          </div>
+          <div><label class="f" for="qcol">Color</label><select id="qcol"></select></div>
+          <div><span class="f">Forma de pago</span><div class="seg" id="qpago"><button type="button" data-v="fin" class="on">Financiado</button><button type="button" data-v="con">Al contado</button></div></div>
+          <div id="qfin" style="display:grid;gap:20px">
+            <div><div class="rl"><label for="qini">Cuota inicial</label><b id="qiniv"></b></div><input type="range" id="qini" min="10" max="60" step="5" value="20"></div>
+            <div><span class="f">Plazo</span><div class="seg" id="qplazo"><button type="button" data-v="36">36 meses</button><button type="button" data-v="48">48 meses</button><button type="button" data-v="60" class="on">60 meses</button></div></div>
+          </div>
+        </div>
+        <div class="qcol">
+          <div class="res" style="border:0;padding:0"><span class="mut" id="qlab"></span><div class="big" id="qbig"></div><p id="qsub"></p></div>
+          <div class="qwarn" id="qwarn" role="note"><b>!</b><div><strong id="qwt">Esta cuota es solo un aproximado</strong><span id="qwd">Para darte la cuota exacta necesitamos más información: tu cuota inicial real, la entidad financiera, el seguro y la versión y color que elijas. Déjanos tus datos y te contactamos de inmediato.</span></div></div>
+          <div class="two"><div><label class="f" for="qnom">Tu nombre</label><input type="text" id="qnom" autocomplete="name"></div><div><label class="f" for="qtel">Tu celular</label><input type="tel" id="qtel" autocomplete="tel" inputmode="tel" placeholder="9XX XXX XXX"></div></div>
+          <label class="chk"><input type="checkbox" id="qtd">Quiero agendar una prueba de manejo</label>
+          <a class="btn wa" id="qsend" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 19z"/></svg>Enviar mis datos por WhatsApp</a>
+          <p class="mut" style="margin:0;font-size:14px">Te contactamos de inmediato con la cuota exacta, el precio final, stock y colores disponibles. Mi WhatsApp: <span style="white-space:nowrap;color:var(--ink)">979 716 170</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap" id="asesor">
+    <div class="me">
+      <div>
+        <div class="logo"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 13.5A11 11 0 1 0 21 34.5"/><path d="M27 35V13h6.5a6.2 6.2 0 0 1 0 12.4H27m7 0L41 35"/></svg></div>
+        <h2 style="margin-top:22px">Carlos Rivera</h2>
+        <p class="mut" style="margin:12px 0 26px">Asesor de ventas Volkswagen en Perumotor, Arequipa.</p>
+        <a class="btn wa" data-wa="Hola Carlos, quiero información sobre un Volkswagen." target="_blank" rel="noopener" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 19z"/></svg>979 716 170</a>
+        <p style="margin:14px 0 0"><a class="lnk" href="tel:+51979716170">Llamar al 979 716 170</a></p>
+      </div>
+      <div>
+        <h2>Así te acompaño</h2>
+        <ol class="how" style="margin-top:26px">
+          <li><div><h3>Elegimos modelo y versión</h3><p>Te explico diferencias, equipamiento, colores y stock para que compares con calma.</p></div></li>
+          <li><div><h3>Armamos tu cotización</h3><p>Al contado o financiado, con la cuota clara desde el inicio.</p></div></li>
+          <li><div><h3>Pruebas el auto</h3><p>Coordinamos una prueba de manejo antes de que decidas.</p></div></li>
+          <li><div><h3>Te lo entrego</h3><p>Sigo contigo en cada paso hasta que salgas manejando.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="mview" class="wrap band" hidden style="padding-top:18px"></main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="ft">
+      <a class="logo" href="#inicio"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M21 13.5A11 11 0 1 0 21 34.5"/><path d="M27 35V13h6.5a6.2 6.2 0 0 1 0 12.4H27m7 0L41 35"/></svg><span><b>Carlos Rivera</b><span>Asesor Volkswagen en Perumotor, Arequipa. WhatsApp 979 716 170</span></span></a>
+      <a class="btn wa" data-wa="Hola Carlos, quiero información sobre un Volkswagen." target="_blank" rel="noopener" href="#">Escribir por WhatsApp</a>
+    </div>
+    <p class="legal">Página personal del asesor Carlos Rivera. No es el sitio oficial de Perumotor ni de Volkswagen.</p>
+    <details><summary>Condiciones de precios, cuotas y fotos</summary><p>Precios «desde» según la lista publicada por Perumotor (consultada en noviembre de 2026), en dólares y sujetos a cambio; el equivalente en soles usa el tipo de cambio SUNAT (venta) indicado en la lista de precios. Las cuotas son aproximadas, con TEA de 13.9%, sin seguros ni comisiones; el cálculo exacto depende de la evaluación de cada cliente. Versiones, datos técnicos y equipamiento tomados de las fichas técnicas de Volkswagen Perú, con el año modelo que indica cada ficha; pueden cambiar sin previo aviso y varían según la versión. Las fotos, versiones y colores vienen del material de Perumotor: son unidades reales fotografiadas en tienda, sin retoque del vehículo; la disponibilidad de cada color depende del stock. La música de fondo es original, compuesta para esta página.</p><p>Las fotos son del material de Perumotor: unidades reales fotografiadas en tienda. Solo se recortó el fondo para mostrarlas en el showroom; el vehículo no se retocó ni se le cambió el color, las llantas ni ningún detalle. Cada color que ves corresponde a una foto real de una unidad de ese color, y cada ángulo de la vista giratoria es una foto distinta. El equipamiento varía según la versión.</p></details>
+  </div>
+</footer>
+<a class="btn wa fab" data-wa="Hola Carlos, vi tu página y quiero información sobre un Volkswagen." target="_blank" rel="noopener" href="#" aria-label="Escribir a Carlos por WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 19z"/></svg><span>WhatsApp</span></a>
+
+<div id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada"><button type="button" class="ico" id="lbx" aria-label="Cerrar foto"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img id="lbi" alt=""><p id="lbt"></p></div>
+<audio id="bgm" src="audio/ambiente.mp3" loop preload="none"></audio>
+<audio id="wel" src="audio/bienvenida.mp3" preload="none"></audio>
+<script src="lib/gsap.min.js"></script>
+<script>
+{
+const TC=3.484,TCF='27 de noviembre de 2026'; /* tipo de cambio SUNAT (venta): una tarea diaria actualiza esta línea */
+const TEA=.139,WA='51979716170';
+const M=[
+ {"slug":"tiguan","n":"Tiguan","cat":"suv","p":36990,"yr":2025,"t":"SUV familiar con caja DSG de 7 velocidades y asistentes IQ.DRIVE.","f":[["Motor","1.4 TSI turbo (1395 cm³)"],["Potencia","150 CV"],["Torque","250 Nm"],["Caja","Automática DSG de 7 velocidades"],["Tracción","Delantera (4x2)"],["Asientos","5"]],"v":[["Life 250TSI 1.4L 2WD DSG","Aros 18\", pantalla de 12.9\", portón eléctrico",["Blanco Puro","Gris Platino","Negro Perlado"]],["Life 250TSI 1.4L 2WD DSG - Plus","Aros 19\", faros IQ.Light, techo corredizo panorámico",["Azul Waimea","Gris Ascot","Verde Avocado","Plata Luna"]],["R-Line 250TSI 1.4L 2WD DSG","Aros 19\", pantalla de 15\", asientos en cuero climatizados",["Azul Waimea","Blanco Puro","Gris Ascot","Gris Platino","Negro","Plata Luna","Verde Avocado"]]],"h":["Travel Assist, Front Assist con frenado autónomo y control crucero adaptativo (ACC) en todas las versiones","Estacionamiento automático «Intelligent Park Assist»","Digital Cockpit Pro de 10.25\" y acceso sin llave"],"c":[{"n":"Gris Platino","x":"#6b6f73","pv":"Life","m":0,"f":[["tiguan-1",1.482,45],["tiguan-2",2.542,270]]},{"n":"Azul Waimea","x":"#5d86a8","pv":"Life Plus y R-Line","m":1,"f":[["tiguan-9",1.219,0],["tiguan-3",1.74,45]]},{"n":"Verde Avocado","x":"#7f8a6f","pv":"R-Line","m":0,"f":[["tiguan-5",1.413,315]]},{"n":"Negro","x":"#111214","pv":"R-Line","m":1,"f":[["tiguan-7",1.349,225],["tiguan-6",1.488,315]]},{"n":"Blanco Puro","x":"#f1f1ee","pv":"R-Line","m":0,"f":[["tiguan-8",1.4,225]]}],"g":[["tiguan-g1","Tablero",1200,900],["tiguan-g2","Asientos",1200,900],["tiguan-g3","Consola",1200,900],["tiguan-g4","Maletera",1200,900]]},
+ {"slug":"taos","n":"Taos","cat":"suv","p":30990,"yr":2026,"t":"SUV mediano con asistentes IQ.DRIVE en todas sus versiones.","f":[["Motor","1.4 TSI turbo (1395 cm³)"],["Potencia","150 CV"],["Torque","250 Nm"],["Caja","Automática Tiptronic de 8 velocidades"],["Tracción","Delantera"],["Maletera","500 litros"]],"v":[["Trendline 250 TSI Tip","Aros 17\", asientos en tela",["Azul Franela","Blanco Puro","Gris Platino"]],["Comfortline 250 TSI Tip","Aros 18\", faros IQ.Light, tapiz leatherette con tela",["Azul Waimea","Gris Platino"]],["Highline 250 TSI Tip","Aros 18\", cuero perforado, sunroof panorámico, Digital Cockpit Pro de 10.25\"",["Blanco Puro","Gris Franela","Plata Pirita"]]],"h":["Lane Assist, Front Assist con frenado autónomo, detector de punto ciego y ACC con Stop & Go","Pantalla VW Play de 10\" y acceso sin llave en todas las versiones","Garantía de 5 años"],"c":[{"n":"Gris Platino","x":"#6b6f73","pv":"Comfortline","m":1,"f":[["taos-1",1.352,0],["taos-2",1.646,45],["taos-3",1.162,180]]},{"n":"Blanco Puro","x":"#f1f1ee","pv":"Trendline","m":2,"f":[["taos-4",1.106,0],["taos-6",1.364,225],["taos-5",1.335,315]]},{"n":"Plata Pirita","x":"#a9a6a0","pv":"Highline","m":0,"f":[["taos-7",1.128,0],["taos-8",1.35,135],["taos-9",1.303,180]]},{"n":"Azul Waimea","x":"#5d86a8","pv":"Comfortline","m":1,"f":[["taos-11",1.128,180],["taos-10",1.422,225]]},{"n":"Azul Franela","x":"#c9d6de","pv":"Trendline","m":1,"f":[["taos-12",1.353,0],["taos-13",1.251,315]]}],"g":[["taos-g1","Interior",900,1200],["taos-g2","Asientos",960,720],["taos-g3","Consola",960,720],["taos-g4","Motor",960,720]]},
+ {"slug":"t-cross","n":"T-Cross","cat":"suv","p":21990,"yr":2026,"t":"SUV 1.0 turbo con 5 estrellas Latin NCAP, en seis versiones.","f":[["Motor","1.0 TSI turbo (999 cm³)"],["Potencia","101 o 116 CV"],["Torque","170 o 200 Nm"],["Caja","Mecánica de 5 o Tiptronic de 6 velocidades"],["Tracción","Delantera"],["Maletera","373 litros"]],"v":[["Trendline Mec","",["Negro","Plata Luna","Rojo","Azul","Blanco"]],["Trendline 200 TSI Tip","116 CV, Tiptronic de 6 velocidades",["Blanco","Gris Platino"]],["Comfortline 170 TSI Mec","101 CV, mecánica de 5 velocidades",["Azul Norway","Gris Platino","Rojo Sunset"]],["Comfortline 200 TSI Tip","116 CV, Tiptronic, sunroof panorámico, acceso sin llave",["Gris Platino","Negro Ninja","Plata Luna"]],["Highline 200 TSI Tip","116 CV, cuero, ACC y Digital Cockpit Pro de 10.25\"",["Gris Platino","Azul","Plata"]],["Extreme 200 TSI Tip","116 CV, cuero, ACC y aros 17\" de acabado oscurecido",[]]],"h":["6 airbags y 5 estrellas Latin NCAP","Pantalla Volkswagen Play de 10\" y cámara de retroceso en todas las versiones","Faros delanteros y posteriores LED"],"c":[{"n":"Azul Norway","x":"#2f4d73","pv":"Comfortline MEC","m":1,"f":[["t-cross-1",1.176,0],["t-cross-2",1.54,45],["t-cross-3",1.5,135],["t-cross-4",1.494,315]]},{"n":"Rojo","x":"#b0222b","pv":"Trendline MEC","m":1,"f":[["t-cross-5",1.288,0],["t-cross-6",1.493,45],["t-cross-7",1.979,90],["t-cross-8",1.291,180],["t-cross-9",1.434,315]]},{"n":"Blanco","x":"#f1f1ee","pv":"Trendline MEC","m":1,"f":[["t-cross-10",1.314,0],["t-cross-11",1.367,315]]},{"n":"Plata Luna","x":"#b8bcc0","pv":"Trendline MEC","m":1,"f":[["t-cross-12",1.261,0],["t-cross-13",1.493,45],["t-cross-14",1.259,180]]},{"n":"Gris Platino","x":"#6b6f73","pv":"Comfortline TIP","m":2,"f":[["t-cross-15",1.193,0],["t-cross-16",1.261,135],["t-cross-17",1.328,315]]},{"n":"Extreme","x":"#6f7767","pv":"Extreme","m":0,"f":[["t-cross-18",1.631,45],["t-cross-19",1.615,135]],"e":1}],"g":[["t-cross-g1","Tablero",1200,900],["t-cross-g2","Asientos",1200,900],["t-cross-g3","Techo panorámico",1200,900],["t-cross-g4","Maletera",1200,900],["t-cross-g5","Aro",1200,900]]},
+ {"slug":"nivus","n":"Nivus","cat":"suv","p":20990,"yr":2026,"t":"SUV 1.0 turbo con 5 estrellas Latin NCAP y maletera de 415 litros.","f":[["Motor","1.0 TSI turbo (999 cm³)"],["Potencia","101 o 116 CV"],["Torque","170 o 200 Nm"],["Caja","Mecánica de 5 o Tiptronic de 6 velocidades"],["Tracción","Delantera"],["Maletera","415 litros"]],"v":[["Comfortline 170TSI, 1.0L MEC","101 CV, mecánica de 5 velocidades, aros 16\"",["Azul Cornflower","Azul Titanio","Blanco Cristal","Gris Platino","Negro Ninja","Rojo Sunset"]],["Comfortline 200TSI, 1.0L TIP","116 CV, Tiptronic de 6 velocidades, aros 16\"",["Azul Titanio","Blanco Cristal","Gris Platino","Rojo Sunset"]],["Highline 200TSI, 1.0L TIP","116 CV, aros 17\", ACC y Front Assist con frenado autónomo",["Azul Cornflower","Azul Titanio","Gris Piedra","Rojo Sunset","Blanco Puro"]],["Highline 200TSI, 1.0L TIP Outfit","Highline con aros 17\" oscurecidos y techo interior negro",["Gris Piedra","Azul Cornflower"]]],"h":["6 airbags y 5 estrellas Latin NCAP","Pantalla VW Play de 10\" y cámara de retroceso en todas las versiones","Faros delanteros y posteriores LED"],"c":[{"n":"Azul Cornflower","x":"#0f5fd0","pv":"Comfortline MEC","m":3,"f":[["nivus-1",1.18,0],["nivus-2",1.449,135],["nivus-3",2.459,270],["nivus-4",1.599,315]]},{"n":"Azul Titanio","x":"#7c8eae","pv":"Comfortline MEC","m":1,"f":[["nivus-5",1.416,0],["nivus-6",1.463,45],["nivus-7",1.553,135],["nivus-8",1.218,180]]},{"n":"Rojo Sunset","x":"#a3232e","pv":"Comfortline MEC","m":2,"f":[["nivus-9",1.259,0],["nivus-10",1.477,225],["nivus-11",1.537,315]]},{"n":"Blanco Cristal","x":"#f1f1ee","pv":"Comfortline MEC","m":2,"f":[["nivus-12",1.295,0],["nivus-13",1.597,135],["nivus-14",1.403,315]]},{"n":"Gris Platino","x":"#6b6f73","pv":"Comfortline MEC","m":1,"f":[["nivus-15",1.74,135],["nivus-16",1.613,315]]},{"n":"Negro Ninja","x":"#111214","pv":"Comfortline MEC","m":1,"f":[["nivus-17",1.406,0],["nivus-18",1.429,45],["nivus-19",1.931,135]]},{"n":"Gris Piedra","x":"#b4bcc6","pv":"Highline","m":1,"f":[["nivus-20",1.289,0],["nivus-21",1.459,45],["nivus-22",1.539,315]]}],"g":[["nivus-g1","Tablero",1200,900],["nivus-g2","Asientos",1200,900],["nivus-g3","Interior",1200,900],["nivus-g4","Maletera",1200,900]]},
+ {"slug":"tera","n":"Tera","cat":"suv","p":18990,"yr":2026,"t":"SUV compacto con 6 airbags y 5 estrellas Latin NCAP.","f":[["Motor","1.6 MSI o 1.0 TSI turbo"],["Potencia","110 o 101 CV"],["Torque","160 o 165 Nm"],["Caja","Mecánica de 5 o Tiptronic de 6 velocidades"],["Tracción","Delantera"],["Maletera","350 litros"]],"v":[["Trend 160 MSI 1.6L Mec","1.6 MSI, 110 CV, mecánica de 5 velocidades",["Gris","Negro Ninja"]],["Comfort 170 TSI 1.0L Tip","1.0 TSI, 101 CV, Tiptronic de 6, control crucero adaptativo (ACC)",["Azul Cristalino","Azul Malibú","Gris Platino","Rojo Hypernova","Blanco Cristal"]],["High 170 TSI 1.0L Tip","Digital Cockpit Pro de 10.25\", Climatronic, acceso sin llave",["Azul Cristalino","Gris Platino","Negro","Rojo Hypernova"]],["High 170 TSI 1.0L Tip Outfit","High con pintura bitono y tapiz con efecto gradiente",["Azul Malibú","Rojo Hypernova"]]],"h":["5 estrellas Latin NCAP","6 airbags y frenado autónomo de emergencia (AEB) en todas las versiones","Garantía de 5 años"],"c":[{"n":"Azul Cristalino","x":"#a9c0dc","pv":"High 1.0","m":3,"f":[["tera-1",1.261,0],["tera-2",2.451,90],["tera-3",1.543,135],["tera-4",1.493,315]]},{"n":"Rojo Hypernova","x":"#d3162b","pv":"High Outfit","m":1,"f":[["tera-5",1.281,0],["tera-6",1.649,45],["tera-7",1.752,225]]},{"n":"Gris Platino","x":"#6b6f73","pv":"High 1.0","m":0,"f":[["tera-8",1.328,0],["tera-9",1.756,135],["tera-10",1.501,225]]},{"n":"Negro Ninja","x":"#111214","pv":"Trend MEC 1.6","m":1,"f":[["tera-11",1.523,225],["tera-12",1.674,315]]},{"n":"Azul Malibú","x":"#0e5e86","pv":"High Outfit","m":0,"f":[["tera-13",2.5,270]]},{"n":"Gris","x":"#a3b3c3","pv":"Trend MEC 1.6","m":0,"f":[["tera-14",1.298,0],["tera-15",1.706,135],["tera-16",1.569,225]]}],"g":[["tera-g1","Tablero",1200,900],["tera-g2","Asientos",1200,900],["tera-g3","Maletera",1200,900],["tera-g4","Aro",1200,900]]},
+ {"slug":"teramont","n":"Teramont","cat":"suv","p":64990,"yr":2025,"t":"SUV de 7 asientos con 273 CV y tracción 4MOTION.","f":[["Motor","2.0 TSI turbo (1984 cm³)"],["Potencia","273 CV"],["Torque","370 Nm"],["Caja","Automática Tiptronic de 8 velocidades"],["Tracción","Integral 4MOTION (4x4)"],["Asientos","7, en tres filas"]],"v":[["Premium 370TSI, 2.0L, 4MOTION TIP","Versión única, con aros de aleación de 20\"",["Verde","Azul Lupino","Gris Platino","Negro","Plata Bird","Rojo Aurora"]]],"h":["Maletera de 583 litros, hasta 2,735 con la segunda y la tercera fila abatidas","Travel Assist, Front Assist con detector de peatones y ACC con Stop & Go","Asientos en cuero, calefactables adelante y en la segunda fila","Pantalla de 12\" con Android Auto y Apple CarPlay inalámbricos"],"c":[{"n":"Verde","x":"#6c7462","pv":"Premium","m":0,"f":[["teramont-1",1.615,45],["teramont-2",2.53,90],["teramont-3",1.846,135],["teramont-4",1.259,180]]},{"n":"Plata Bird","x":"#b9bdc1","pv":"Premium","m":1,"f":[["teramont-5",1.25,0],["teramont-6",1.751,45],["teramont-7",1.783,135],["teramont-8",1.253,180],["teramont-9",2.447,270],["teramont-10",1.411,315]]},{"n":"Rojo Aurora","x":"#9e1f2c","pv":"Premium","m":2,"f":[["teramont-11",1.315,0],["teramont-12",1.506,225],["teramont-13",1.531,315]]},{"n":"Negro","x":"#111214","pv":"Premium","m":1,"f":[["teramont-14",1.873,225],["teramont-15",2.246,270]]},{"n":"Gris Platino","x":"#6b6f73","pv":"Premium","m":1,"f":[["teramont-16",1.364,0],["teramont-17",1.566,45]]},{"n":"Azul Lupino","x":"#1f5fb4","pv":"Premium","m":0,"f":[["teramont-18",1.901,135],["teramont-19",1.506,225]]}],"g":[["teramont-g1","Tablero",1200,900],["teramont-g2","Tres filas de asientos",1200,900],["teramont-g3","Asientos",1200,900],["teramont-g4","Techo panorámico",1200,900]]},
+ {"slug":"polo","n":"Polo","cat":"autos","p":17990,"yr":2026,"t":"Hatchback en versión 1.6 mecánica o 1.0 turbo automática.","f":[["Motor","1.6 MSI o 1.0 TSI turbo"],["Potencia","110 o 101 CV"],["Torque","160 o 170 Nm"],["Caja","Mecánica de 5 o Tiptronic de 6 velocidades"],["Tracción","Delantera"],["Maletera","300 litros"]],"v":[["Track 1.6 Mec","1.6 MSI, 110 CV, mecánica de 5 velocidades",["Blanco Cristal","Gris Platino","Negro","Plata"]],["Comfortline 1.0 TSI Tip","1.0 TSI, 101 CV, Tiptronic de 6, faros LED, acceso sin llave",["Blanco Cristal","Plata Sirius"]],["Highline 1.0 TSI Tip","Aros 16\", Digital Cockpit Pro de 10.25\", cámara de retroceso",["Blanco","Plata Sirius","Rojo Sunset"]]],"h":["Pantalla Volkswagen Play de 10\" en todas las versiones","Control de estabilidad (ESC) y asistente de arranque en pendientes de serie","Comfortline y Highline con caja automática Tiptronic y Paddle Shift"],"c":[{"n":"Blanco Cristal","x":"#f1f1ee","pv":"Comfortline","m":3,"f":[["polo-1",1.266,0],["polo-2",2.342,90],["polo-3",1.305,135],["polo-4",1.404,315]]},{"n":"Gris Platino","x":"#6b6f73","pv":"Track","m":2,"f":[["polo-5",1.377,0],["polo-6",1.46,135],["polo-7",1.522,315]]},{"n":"Negro","x":"#111214","pv":"Track","m":0,"f":[["polo-8",1.636,45],["polo-9",1.863,135]]},{"n":"Rojo Sunset","x":"#a3232e","pv":"Highline","m":0,"f":[["polo-10",2.53,90],["polo-11",1.728,135]]},{"n":"Plata Sirius","x":"#c3c7ca","pv":"Highline","m":0,"f":[["polo-12",1.278,45]]}],"g":[["polo-g1","Tablero",1200,900],["polo-g2","Asientos",1200,900],["polo-g3","Maletera",1200,900],["polo-g4","Aro",1200,900]]},
+ {"slug":"virtus","n":"Virtus","cat":"autos","p":20990,"yr":2025,"t":"Sedán con maletera de 521 litros, mecánico o automático.","f":[["Motor","1.6 MSI o 1.0 TSI turbo"],["Potencia","110 o 101 CV"],["Torque","160 o 165 Nm"],["Caja","Mecánica de 5 o Tiptronic de 6 velocidades"],["Tracción","Delantera"],["Maletera","521 litros"]],"v":[["Trendline Mec","1.6 MSI, 110 CV, mecánica de 5 velocidades",["Negro","Plata"]],["Trendline Tip","1.0 TSI turbo, 101 CV, Tiptronic de 6 velocidades",["Azul Biscaya"]]],"h":["Maletera de 521 litros","Pantalla VW Play de 10\" y Digital Cockpit de 8\" en ambas versiones","Faros LED con luz de conducción diurna"],"c":[{"n":"Plata","x":"#c0c4c8","pv":"1.6 MEC","m":0,"f":[["virtus-1",1.775,45],["virtus-2",1.609,135]]},{"n":"Azul Biscaya","x":"#2a5ea5","pv":"1.0 TIP","m":1,"f":[["virtus-3",1.565,0],["virtus-4",1.6,315]]},{"n":"Negro","x":"#111214","pv":"1.6 MEC","m":0,"f":[["virtus-5",2.09,45],["virtus-6",1.386,135]]},{"n":"Gris","x":"#6e7278","pv":"1.6 MEC","m":0,"f":[["virtus-7",1.085,0]]}],"g":[["virtus-g1","Tablero",1200,803],["virtus-g2","Asientos",1200,863],["virtus-g3","Interior",1200,849],["virtus-g4","Maletera",1200,900]]},
+ {"slug":"jetta","n":"Jetta","cat":"autos","p":28990,"yr":2025,"t":"Sedán 1.4 turbo de 150 CV con caja automática de 8 velocidades.","f":[["Motor","1.4 TSI turbo (1395 cm³)"],["Potencia","150 CV"],["Torque","250 Nm"],["Caja","Automática Tiptronic de 8 velocidades"],["Tracción","Delantera"],["Maletera","510 litros"]],"v":[["Trendline 1.4 TSI","Aros 16\", Digital Cockpit de 8\", Lane Assist",["Azul Waimea","Gris Platino"]],["Highline 1.4 TSI","Aros 17\", cuero, sunroof, asientos climatizados, Travel Assist",[]]],"h":["Front Assist con frenado autónomo, detector de punto ciego y ACC con Stop & Go en ambas versiones","App-Connect con cable e inalámbrico y carga inalámbrica para smartphones","Climatronic bizonal y acceso sin llave"],"c":[{"n":"Azul Waimea","x":"#5d86a8","pv":"Trendline","m":1,"f":[["jetta-1",1.748,135],["jetta-2",1.442,315]]},{"n":"Gris Platino","x":"#6b6f73","pv":"Trendline","m":0,"f":[["jetta-3",1.344,0],["jetta-4",1.814,225]]},{"n":"Gris","x":"#6e7278","pv":"Highline","m":1,"f":[["jetta-5",1.238,0],["jetta-6",1.557,45],["jetta-7",2.304,90],["jetta-8",1.612,315]]}],"g":[["jetta-g1","Tablero",1200,900],["jetta-g2","Asientos",900,1200],["jetta-g3","Maletera",1200,900],["jetta-g4","Aro",1200,900]]},
+ {"slug":"amarok","n":"Amarok","cat":"pickups","p":49990,"yr":2026,"t":"Pick-up 4x4 con motor 2.0 TDI de 180 CV o V6 de 258 CV.","f":[["Motor","2.0 TDI biturbo o 3.0 V6 TDI"],["Potencia","180 o 258 CV"],["Torque","400 o 580 Nm"],["Caja","Manual de 6 o Tiptronic de 8 velocidades"],["Tracción","4x4 (4MOTION)"],["Carga útil","650 a 930 kg, según versión"]],"v":[["Trendline 400TDI, 180CV, 2.0L, 4x4 Mec","2.0 TDI, manual de 6 velocidades, aros 19\", carga de 930 kg",[]],["Comfortline 580TDI, 258CV, 3.0L V6, 4MOTION TIP","V6, Tiptronic de 8, aros 17\", carga útil de 900 kg",[]],["Highline 580TDI, 258CV, 3.0L V6, 4MOTION TIP","V6, aros 18\", asientos parcialmente en cuero, Climatronic",["Verde Saga"]],["Extreme 580TDI, 258CV, 3.0L V6, 4MOTION TIP","V6, aros 20\", Sports Bar y estribos de aluminio",["Gris Indio","Plata"]]],"h":["Tracción 4x4 y bloqueo del diferencial posterior en todas las versiones","Pantalla táctil de 9\" con Apple CarPlay y Android Auto","Airbags frontales, laterales y de cortina"],"c":[{"n":"Gris","x":"#6b7479","pv":"Comfortline","m":5,"f":[["amarok-1",1.253,0],["amarok-2",1.399,30],["amarok-3",2.756,90],["amarok-4",1.852,135],["amarok-5",1.323,180],["amarok-6",1.429,315]]},{"n":"Plata","x":"#c0c4c8","pv":"Extreme","m":1,"f":[["amarok-7",1.295,0],["amarok-8",1.717,45],["amarok-9",1.573,135],["amarok-10",1.502,180],["amarok-11",1.825,225],["amarok-12",1.739,315]]},{"n":"Blanco","x":"#f1f1ee","pv":"Extreme","m":0,"f":[["amarok-13",1.186,0],["amarok-14",1.108,180]]},{"n":"Azul","x":"#1f2f8a","pv":"Highline","m":0,"f":[["amarok-15",1.304,0]]},{"n":"Verde Saga","x":"#7a8a80","pv":"Highline","m":0,"f":[["amarok-16",1.379,45]]}],"g":[["amarok-g1","Tablero",1200,900],["amarok-g2","Asientos",1200,900],["amarok-g3","Asientos traseros",1200,900],["amarok-g4","Tolva",1200,900],["amarok-g5","Aro",1200,900]]},
+ {"slug":"saveiro","n":"Saveiro","cat":"pickups","p":15990,"yr":2026,"t":"Pick-up compacta, en cabina simple o doble cabina.","f":[["Motor","1.6 MSI (1598 cm³)"],["Potencia","110 CV"],["Torque","155 Nm"],["Caja","Mecánica de 5 velocidades"],["Carga útil","622 a 667 kg, según versión"],["Tanque","55 litros"]],"v":[["Trendline CS","Cabina simple, carga útil de 667 kg",[]],["Comfortline DC","Doble cabina, 6 altavoces, barras portaequipaje en el techo",["Blanco Cristal","Gris Piedra","Negro Ninja","Plata"]],["Extreme DC","Doble cabina, aros de aleación de 15\", tapiz en cuero sintético",["Blanco","Plata Sirius","Verde"]]],"h":["Control de estabilidad (ESC) y asistente de arranque en pendientes de serie","Pantalla táctil de 9\" con Android Auto y Apple CarPlay","Protector de tolva e iluminación en la zona de carga"],"c":[{"n":"Negro Ninja","x":"#111214","pv":"Comfortline","m":1,"f":[["saveiro-1",1.192,0],["saveiro-2",1.645,45],["saveiro-3",1.939,90],["saveiro-4",1.644,135],["saveiro-5",1.59,315]]},{"n":"Plata","x":"#c0c4c8","pv":"Comfortline","m":0,"f":[["saveiro-6",1.214,0],["saveiro-7",2.449,90],["saveiro-8",1.423,180],["saveiro-9",1.297,225]]},{"n":"Blanco Cristal","x":"#f1f1ee","pv":"Comfortline","m":1,"f":[["saveiro-10",1.411,0],["saveiro-11",1.795,60]]},{"n":"Verde","x":"#5f6f5c","pv":"Extreme","m":0,"f":[["saveiro-12",1.28,315]]},{"n":"Blanco","x":"#f1f1ee","pv":"Extreme","m":0,"f":[["saveiro-13",2.534,90]]},{"n":"Trendline","x":"#c3c7ca","pv":"Trendline","m":1,"f":[["saveiro-14",1.275,0],["saveiro-15",1.45,315]],"e":1}],"g":[["saveiro-g1","Tablero",1200,900],["saveiro-g2","Asientos",1200,900],["saveiro-g3","Pantalla",1200,900],["saveiro-g4","Tolva",1200,900]]}
+];
+const Z=[['suv','Sala SUV'],['autos','Autos'],['pickups','Pick-ups']];
+const N=M.length,$=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=n=>'US$ '+Math.round(n).toLocaleString('en-US');
+const pen=n=>'S/ '+Math.round(n*TC).toLocaleString('en-US');
+const cuota=(p,ini=.2,n=60)=>{const P=p*(1-ini),r=Math.pow(1+TEA,1/12)-1;return P*r/(1-Math.pow(1+r,-n))};
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const WAI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.4-4.2A8 8 0 1 1 8.3 19z"/></svg>';
+const CHK='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>';
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
+document.querySelectorAll('.lu').forEach(a=>{const m=M.find(x=>x.slug===a.getAttribute('href').slice(1));a.insertAdjacentHTML('beforeend',`<span class="tag"><b>${esc(m.n)}</b>desde ${usd(m.p)}</span>`)});
+$('tcn').textContent=`Soles al tipo de cambio SUNAT (venta) del ${TCF}: S/ ${TC.toFixed(3)} por dólar.`;
+/* intro once per visit, then the hero line-up rolls in */
+const enter=()=>{const b=document.body;if(!b.classList.contains('pre'))return;b.classList.remove('pre');b.classList.add('in');setTimeout(()=>b.classList.remove('in'),3200)};
+{const ov=$('ov');let seen=false;try{seen=sessionStorage.getItem('cr-intro')==='1'}catch(e){}
+ if(reduce||seen||location.hash.length>1){ov.remove();enter()}
+ else{try{sessionStorage.setItem('cr-intro','1')}catch(e){}const root=document.documentElement;let done=false,started=false,t1,t2;
+  const end=()=>{if(done)return;done=true;clearTimeout(t1);clearTimeout(t2);ov.classList.add('out');enter();root.classList.remove('lock');setTimeout(()=>ov.remove(),720)};
+  const start=snd=>{if(started)return;started=true;clearTimeout(t2);ov.classList.add('go');if(snd)sayHi();else want=false;t1=setTimeout(end,2050)};
+  const run=()=>{ov.hidden=false;root.classList.add('lock');$('wel').preload='auto';t2=setTimeout(()=>{if(!started){started=true;ov.classList.add('go');t1=setTimeout(end,2050)}},10000)};
+  const im=ov.querySelector('.sharp');$('go').addEventListener('click',()=>start(true));$('skip').addEventListener('click',()=>start(false));
+  if(im.complete)run();else{im.addEventListener('load',run,{once:true});im.addEventListener('error',()=>{ov.remove();enter()},{once:true});setTimeout(()=>{if(ov.hidden){ov.remove();enter()}},2500)}}}
+
+const kf=a=>Math.min(1,Math.sqrt(a/2.6),a/1.85).toFixed(3);
+const FR=(m,ci,fi)=>{const c=m.c[ci];return c.f[fi==null?c.m:fi]};
+const SRC=f=>`fotos/${f[0]}.webp`;
+const GS=window.gsap&&!reduce?window.gsap:null;
+/* d: undefined = no motion, 0 = colour change, ±1 = turn to the next / previous angle */
+const setCar=(w,m,ci,fi,d)=>{const f=FR(m,ci,fi),a=w.children[0],b=w.children[1],im=new Image();w.dataset.want=f[0];
+ const put=()=>{if(w.dataset.want!==f[0])return false;w.style.setProperty('--k',kf(f[1]));a.src=b.src=im.src;a.alt=`Volkswagen ${m.n} ${m.c[ci].n}`;return true};
+ const ld=new Promise(r=>{im.onload=im.onerror=r;im.src=SRC(f)});
+ if(!GS||d==null||!w.offsetParent){ld.then(put);return}
+ GS.killTweensOf(w,'--tx,--sx,--op,--bl');w.classList.add('mv');
+ const out=GS.to(w,{'--tx':-d*9+'%','--sx':d?.92:.975,'--op':0,'--bl':d?'6px':'0px',duration:d?.16:.2,ease:'power2.in'});
+ Promise.all([ld,out]).then(()=>{if(!put())return;GS.fromTo(w,{'--tx':d*9+'%'},{'--tx':'0%','--sx':1,'--op':1,'--bl':'0px',duration:d?.44:.5,ease:'power3.out',onComplete:()=>w.classList.remove('mv')})})};
+const cnm=c=>`${c.e?'Versión':'Color'}: <b>${esc(c.n)}</b>`;
+const sw=m=>`<div class="colr"><p class="cn">${cnm(m.c[m.ci||0])}</p><div class="sw" role="group" aria-label="Colores con foto real">${m.c.map((c,i)=>`<button type="button" data-ci="${i}"${i===(m.ci||0)?' class="on"':''} style="--c:${c.x}" aria-label="${esc(c.n)}" aria-pressed="${i===(m.ci||0)}" title="${esc(c.n)}"></button>`).join('')}</div></div>`;
+const waM=m=>{const c=m.c[m.ci||0];return wa(`Hola Carlos, me interesa el Volkswagen ${m.n} ${c.e?'versión':'en color'} ${c.n}. ¿Me das precio y disponibilidad?`)};
+const carw=(m,lazy)=>{const f=FR(m,m.ci||0),l=lazy?' loading="lazy"':'';return`<div class="carw" style="--k:${kf(f[1])}"><img src="${SRC(f)}" alt="Volkswagen ${esc(m.n)} ${esc(m.c[m.ci||0].n)}"${l}><img class="refl" src="${SRC(f)}" alt="" aria-hidden="true"${l}><i class="disc"><b></b></i></div>`};
+/* hall */
+const track=$('track'),view=$('view'),hall=$('modelos');
+track.style.width=N*100+'%';
+track.innerHTML=M.map(m=>{const z=Z.find(x=>x[0]===m.cat),l=M.filter(x=>x.cat===m.cat),k=l.indexOf(m);
+ return`<article class="bay" data-m="${m.slug}" style="flex:0 0 ${100/N}%"><div class="spot"></div>${k===0?`<div class="zsign"><b>${z[1]}</b><span>${l.length} modelos</span></div>`:''}<span class="sign" aria-hidden="true">${esc(m.n)}</span>${carw(m,M.indexOf(m)>0)}
+ <div class="info"><p class="lab">${z[1]}, ${k+1} de ${l.length}</p><h3>${esc(m.n)}</h3><p class="mut">${esc(m.t)}</p><div class="price">Desde ${usd(m.p)}<small>${pen(m.p)} aprox. Cuota aprox. desde ${usd(cuota(m.p))} al mes</small></div>${sw(m)}
+ <div class="cta"><a class="btn wa wam" target="_blank" rel="noopener" href="${waM(m)}">${WAI}Consultar</a><a class="lnk" href="#${m.slug}">Ver ficha</a></div></div></article>`}).join('');
+const bays=[...track.children];
+$('pillars').innerHTML=M.slice(1).map(()=>'<i class="pillar"></i>').join('');
+const pillars=[...$('pillars').children];
+$('tabs').innerHTML=Z.map(z=>`<button type="button" data-z="${z[0]}">${z[1]}</button>`).join('');
+let CUR=-1,tick=false;
+const span=()=>hall.offsetHeight-innerHeight;
+const setCur=i=>{if(i===CUR)return;CUR=i;const m=M[i];
+ bays.forEach((b,k)=>b.classList.toggle('cur',k===i));$('hudt').innerHTML=`<b>${esc(m.n)}</b>, ${i+1} de ${N}`;
+ $('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.z===m.cat))};
+const upd=()=>{tick=false;document.documentElement.style.setProperty('--hp',Math.min(1,scrollY/innerHeight).toFixed(3));
+ if(reduce||$('home').hidden)return;
+ const p=Math.min(1,Math.max(0,-hall.getBoundingClientRect().top/span())),x=p*(N-1),W=view.clientWidth;
+ track.style.transform=`translate3d(${(-x/N*100).toFixed(3)}%,0,0)`;view.style.setProperty('--x',x.toFixed(3));view.style.setProperty('--p',p.toFixed(4));
+ bays.forEach((b,i)=>{const d=i-x;if(Math.abs(d)<1.6){b.style.setProperty('--d',d.toFixed(3));b.style.setProperty('--a',Math.min(1,Math.abs(d)).toFixed(3))}});
+ pillars.forEach((el,i)=>{el.style.transform=`translate3d(${(W/2+(i+.5-x)*W*1.45).toFixed(1)}px,0,0)`});
+ setCur(Math.round(x))};
+let raf=0,auto=false,idle=0,lastY=scrollY,dir=1,wasIn=false,touching=false;
+const clampI=i=>Math.max(0,Math.min(N-1,i));
+const topOf=i=>hall.getBoundingClientRect().top+scrollY+i*span()/(N-1);
+const glide=(to,ms=560)=>{cancelAnimationFrame(raf);if(reduce){scrollTo({top:to,behavior:'instant'});return}const from=scrollY,t0=performance.now();auto=true;
+ const st=t=>{const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=1-Math.pow(1-k,3);scrollTo({top:from+(to-from)*e,behavior:'instant'});if(k<1)raf=requestAnimationFrame(st);else{auto=false;lastY=scrollY}};raf=requestAnimationFrame(st)};
+const jump=(i,smooth=true)=>{const to=topOf(clampI(i));wasIn=true;if(smooth)glide(to,Math.min(900,440+Math.abs(to-scrollY)*.22));else scrollTo({top:to,behavior:'instant'})};
+/* when scrolling stops inside the hall, finish the move in the direction of travel (never pull back against it) */
+const settle=()=>{if(auto||touching||reduce||$('home').hidden)return;const r=hall.getBoundingClientRect();
+ if(r.top>1||r.bottom<innerHeight-1){wasIn=false;return}
+ const x=-r.top/span()*(N-1),n=clampI(wasIn?(dir>0?Math.ceil(x-.07):Math.floor(x+.07)):Math.round(x));wasIn=true;
+ if(Math.abs(x-n)>.012)glide(topOf(n),Math.min(680,320+Math.abs(x-n)*420))};
+const arm=()=>{clearTimeout(idle);idle=setTimeout(settle,130)};
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(auto){cancelAnimationFrame(raf);auto=false;lastY=scrollY;arm()}},{passive:true}));
+addEventListener('touchstart',()=>{touching=true},{passive:true});
+['touchend','touchcancel'].forEach(ev=>addEventListener(ev,()=>{touching=false;arm()},{passive:true}));
+addEventListener('scroll',()=>{const y=scrollY;if(auto){lastY=y;return}if(y!==lastY){dir=y>lastY?1:-1;lastY=y}arm()},{passive:true});
+if(reduce){hall.classList.add('flat');setCur(0)}else hall.style.height=`calc(${(N-1)*62}vh + 100svh)`;
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener('resize',upd);
+$('prev').addEventListener('click',()=>jump(CUR-1));$('next').addEventListener('click',()=>jump(CUR+1));
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)jump(M.findIndex(m=>m.cat===b.dataset.z))});
+
+/* background music: starts on the first tap, one button turns it off */
+const bgm=$('bgm'),sb=$('snd');let want=true;try{want=localStorage.getItem('cr-musica')!=='off'}catch(e){}
+const wel=$('wel'),hear=$('hear'),canVol=(()=>{try{bgm.volume=.5;return bgm.volume===.5}catch(e){return false}})();
+const mv=()=>wel.paused?.3:.07,ramp=v=>{if(!canVol)return;const a=bgm.volume,t0=performance.now(),st=()=>{const k=Math.min(1,(performance.now()-t0)/900);bgm.volume=a+(v-a)*k;if(k<1)requestAnimationFrame(st)};st()};
+/* the welcome voice plays over the music: duck it where volume can be set, mute it where it cannot (iPhone) */
+wel.addEventListener('play',()=>{canVol?ramp(.07):bgm.muted=true;hear.classList.add('on');hear.lastElementChild.textContent='Pausar la bienvenida'});
+['ended','pause'].forEach(ev=>wel.addEventListener(ev,()=>{canVol?ramp(.3):bgm.muted=false;hear.classList.remove('on');hear.lastElementChild.textContent='Escuchar la bienvenida'}));
+function sayHi(){try{wel.currentTime=0}catch(e){}const p=wel.play();if(p)p.catch(()=>{})}
+hear.addEventListener('click',()=>{wel.paused?sayHi():wel.pause()});
+const fade=()=>{bgm.volume=0;const t0=performance.now(),st=()=>{const k=Math.min(1,(performance.now()-t0)/1800);bgm.volume=mv()*k;if(k<1&&!bgm.paused)requestAnimationFrame(st)};st()};
+const playM=()=>{const p=bgm.play();if(p)p.then(fade).catch(()=>{})};
+bgm.addEventListener('play',()=>{sb.classList.add('on');sb.setAttribute('aria-pressed','true')});
+bgm.addEventListener('pause',()=>{sb.classList.remove('on');sb.setAttribute('aria-pressed','false')});
+sb.addEventListener('click',()=>{want=bgm.paused;try{localStorage.setItem('cr-musica',want?'on':'off')}catch(e){}want?playM():bgm.pause()});
+const first=e=>{if(e.target.closest('#snd'))return;document.removeEventListener('click',first);if(want&&bgm.paused)playM()};
+document.addEventListener('click',first);
+/* settle on the nearest car when scrolling stops */
+
+/* price list */
+$('plist').innerHTML=Z.map(z=>`<h3>${z[1]}</h3>`+M.filter(m=>m.cat===z[0]).map(m=>`<a class="prow" href="#${m.slug}"><span class="pn">${esc(m.n)}</span><span class="pt">${esc(m.t)}</span><span class="pp">${usd(m.p)}</span><span class="pc">${usd(cuota(m.p))} al mes</span></a>`).join('')).join('');
+
+/* model page */
+let SP=null,QOK=false;
+const spShow=d=>{const m=SP.m,ci=m.ci||0,c=m.c[ci],n=c.f.length;setCar(SP.w,m,ci,SP.fi,d);
+ $('spn').textContent=n>1?`${SP.fi+1} / ${n}`:'';$('sph').hidden=$('spl').hidden=$('spr').hidden=n<2;
+ $('spd').innerHTML=n>1?c.f.map((f,i)=>`<i${i===SP.fi?' class="on"':''}></i>`).join(''):'';
+ $('spv').textContent=`Foto real en tienda${c.pv&&!c.e?', versión '+c.pv:''}.`;
+ c.f.forEach(f=>{const im=new Image();im.src=SRC(f)})};
+const spin=d=>{if(!SP)return;const n=SP.m.c[SP.m.ci||0].f.length;if(n<2)return;SP.fi=(SP.fi+d+n)%n;spShow(d);if(GS){SP.kick=(SP.kick||0)+d*70;GS.to(SP.w,{'--kick':SP.kick,duration:.7,ease:'power3.out',overwrite:'auto'})}};
+const pick=(m,ci)=>{m.ci=ci;const c=m.c[ci];
+ document.querySelectorAll(`[data-m="${m.slug}"]`).forEach(h=>{h.querySelectorAll('.sw button').forEach((x,i)=>{x.classList.toggle('on',i===ci);x.setAttribute('aria-pressed',i===ci)});
+  const cn=h.querySelector('.cn');if(cn)cn.innerHTML=cnm(c);h.querySelectorAll('.wam').forEach(a=>a.href=waM(m));
+  if(h.classList.contains('bay'))setCar(h.querySelector('.carw'),m,ci,null,0)});
+ if(SP&&SP.m===m&&!$('mview').hidden){SP.fi=c.m;spShow(0);$('hwa').href=waM(m)}
+ if(QOK)qset(m.slug,true)};
+document.addEventListener('click',e=>{const b=e.target.closest('.sw button');if(b){const h=b.closest('[data-m]');pick(M.find(x=>x.slug===h.dataset.m),+b.dataset.ci);return}
+ const g=e.target.closest('.gi');if(g&&SP){const x=SP.m.g[+g.dataset.gi];$('lbi').src=`fotos/${x[0]}.webp`;$('lbi').alt=`${SP.m.n}: ${x[1]}`;$('lbt').textContent=`${SP.m.n} · ${x[1]}`;$('lb').hidden=false;$('lbx').focus();return}
+ if(e.target.closest('#lb'))$('lb').hidden=true});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true});
+const showModel=m=>{const i=M.indexOf(m),pv=M[(i+N-1)%N],nx=M[(i+1)%N],z=Z.find(x=>x[0]===m.cat);
+ $('mview').innerHTML=`<a class="back" href="#modelos">← Volver al showroom</a>
+ <div class="mgrid" data-m="${m.slug}"><div class="mleft"><div class="mstage room" id="stage" tabindex="0" role="group" aria-label="Fotos reales del ${esc(m.n)} por ángulos"><div class="spot"></div><div class="lights l1"></div><span class="sign" aria-hidden="true">${esc(m.n)}</span>${carw(m)}
+ <button type="button" class="ico spb l" id="spl" aria-label="Ángulo anterior"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><button type="button" class="ico spb r" id="spr" aria-label="Ángulo siguiente"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
+ <div class="spbar"><span id="spn"></span><span class="dots" id="spd"></span><span class="sph" id="sph">Arrastra para girar</span></div></div>
+ <p class="spv" id="spv"></p>${sw(m)}</div>
+ <div class="minfo"><div><p class="lab">Año modelo ${m.yr}</p><h1 style="margin-top:8px">${esc(m.n)}</h1><p class="mut mdesc">${esc(m.t)}</p></div>
+ <div class="price">Desde ${usd(m.p)}<small>${pen(m.p)} aprox. Cuota aprox. desde ${usd(cuota(m.p))} al mes*</small></div>
+ <div class="cta"><a class="btn wa wam" target="_blank" rel="noopener" href="${waM(m)}">${WAI}Consultar por WhatsApp</a><a class="lnk" href="#cotizar" data-q="${m.slug}">Calcular mi cuota</a></div>
+ <dl class="facts key">${[0,1,3,5].filter(k=>m.f[k]).map(k=>`<div><dt>${m.f[k][0]}</dt><dd>${esc(m.f[k][1])}</dd></div>`).join('')}</dl>
+ <div class="acc">
+ <details><summary>Ficha técnica</summary><dl class="facts">${m.f.map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></details>
+ <details><summary>Versiones y colores</summary><ul class="vers">${m.v.map(a=>`<li><b>${esc(a[0])}</b>${a[1]?`<span>${esc(a[1])}</span>`:''}${a[2]&&a[2].length?`<span class="vc">${esc(a[2].join(', '))}</span>`:''}</li>`).join('')}</ul><p class="note">Colores según el material de Perumotor. La disponibilidad cambia con el stock.</p></details>
+ <details><summary>Equipamiento</summary><ul class="hi">${m.h.map(x=>`<li>${CHK}${esc(x)}</li>`).join('')}</ul><p class="note">Datos de la ficha técnica de Volkswagen Perú. El equipamiento varía según la versión.</p></details>
+ </div>
+ <p class="note">*Cuota aproximada con 20% de inicial a 60 meses. El cálculo exacto depende de tu evaluación.</p></div></div>
+ ${m.g&&m.g.length?`<section class="gal"><h2>Fotos reales</h2><p class="mut" style="margin:10px 0 0">Tomadas en tienda. Toca una para ampliarla.</p><div class="gs">${m.g.map((g,k)=>`<button type="button" class="gi" data-gi="${k}"><img loading="lazy" src="fotos/${g[0]}.webp" alt="${esc(m.n)}: ${esc(g[1])}" width="${g[2]}" height="${g[3]}"><span>${esc(g[1])}</span></button>`).join('')}</div></section>`:''}
+ <div class="pn2"><a href="#${pv.slug}">← ${esc(pv.n)}</a><a href="#${nx.slug}">${esc(nx.n)} →</a></div>`;
+ document.body.classList.add('fic');$('hwa').href=waM(m);if(QOK)qset(m.slug,true);$('home').hidden=true;$('mview').hidden=false;document.title=`${m.n} · Carlos Rivera`;scrollTo({top:0,behavior:'auto'});
+ const st=$('stage');SP={m,w:st.querySelector('.carw'),fi:m.c[m.ci||0].m};spShow();let px=null;
+ if(GS){GS.from('#mview .minfo>*',{y:18,opacity:0,duration:.55,stagger:.05,ease:'power3.out',clearProps:'transform,opacity'});GS.fromTo(SP.w,{'--sx':.95},{'--sx':1,duration:.8,ease:'power3.out'});
+  if(matchMedia('(hover:hover)').matches){st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect();GS.to(st,{'--px':((e.clientX-r.left)/r.width-.5)*2,duration:.7,ease:'power2.out',overwrite:'auto'})});st.addEventListener('pointerleave',()=>GS.to(st,{'--px':0,duration:.9,ease:'power2.out',overwrite:'auto'}))}}
+ $('spl').addEventListener('click',()=>spin(-1));$('spr').addEventListener('click',()=>spin(1));
+ st.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;px=e.clientX;try{st.setPointerCapture(e.pointerId)}catch(x){}st.classList.add('grab')});
+ st.addEventListener('pointermove',e=>{if(px==null)return;const dx=e.clientX-px;if(Math.abs(dx)>44){spin(dx>0?-1:1);px=e.clientX}});
+ ['pointerup','pointercancel'].forEach(t=>st.addEventListener(t,()=>{px=null;st.classList.remove('grab')}));
+ st.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){spin(-1);e.preventDefault()}if(e.key==='ArrowRight'){spin(1);e.preventDefault()}})};
+const route0=()=>{const h=decodeURIComponent(location.hash.slice(1)),m=M.find(x=>x.slug===h);
+ if(m){showModel(m);return}
+ const was=$('home').hidden,keep=CUR;document.body.classList.remove('fic');$('hwa').href=wa($('hwa').dataset.wa);$('mview').hidden=true;$('home').hidden=false;document.title='Carlos Rivera · Perumotor Arequipa';
+ requestAnimationFrame(()=>{const zi=M.findIndex(x=>x.cat===h);
+  if(zi>=0)jump(zi,false);else if(h==='modelos'&&was&&keep>0)jump(keep,false);else if(h&&$(h))$(h).scrollIntoView({behavior:'auto'});else if(was)scrollTo({top:0,behavior:'auto'});upd()})};
+let vtSrc=null,booted=false;
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const g=a.getAttribute('href').slice(1);if(!M.some(m=>m.slug===g))return;if(a.dataset.ci!=null){const hm=M.find(m=>m.slug===g);if(hm&&(hm.ci||0)!==+a.dataset.ci)pick(hm,+a.dataset.ci)}const b=a.closest('.bay');vtSrc=a.classList.contains('lu')?a.querySelector('img'):b?b.querySelector('.carw img'):null},true);
+const route=()=>{const src=vtSrc;vtSrc=null;if(!booted||reduce||!document.startViewTransition){booted=true;return route0()}
+ if(src)src.style.viewTransitionName='car';const dst=()=>$('mview').hidden?null:$('mview').querySelector('.carw img');
+ const t=document.startViewTransition(()=>{if(src)src.style.viewTransitionName='';route0();const d=dst();if(d&&src)d.style.viewTransitionName='car'});
+ t.finished.catch(()=>{}).finally(()=>{const d=dst();if(d)d.style.viewTransitionName=''})};
+addEventListener('hashchange',route);
+
+/* quote: the green button is a live WhatsApp link */
+const Q={m:M[0],pago:'fin',plazo:60};
+$('qmodel').innerHTML=M.map(m=>`<option value="${m.slug}">${esc(m.n)}</option>`).join('');
+const qcalc=()=>{const p=Q.m.p,ini=+$('qini').value/100,fin=Q.pago==='fin',ver=Q.m.v[+$('qver').value||0][0],n=$('qnom').value.trim(),tel=$('qtel').value.trim();
+ $('qfin').style.display=fin?'grid':'none';$('qiniv').textContent=`${Math.round(ini*100)}%, ${usd(p*ini)}`;
+ $('qlab').textContent=fin?'Cuota mensual aproximada':'Precio de lista desde';$('qwt').textContent=fin?'Esta cuota es solo un aproximado':'Este precio es referencial';$('qwd').textContent=fin?'Para darte la cuota exacta necesitamos más información: tu cuota inicial real, la entidad financiera, el seguro y la versión y color que elijas. Déjanos tus datos y te contactamos de inmediato.':'El precio final depende de la versión, el color y las promociones vigentes. Déjanos tus datos y te contactamos de inmediato.';
+ $('qbig').textContent=fin?usd(cuota(p,ini,Q.plazo)):usd(p);
+ $('qsub').textContent=fin?`${Q.m.n} desde ${usd(p)}, en ${Q.plazo} cuotas. Aprox. ${pen(cuota(p,ini,Q.plazo))} al mes.`:`Aprox. ${pen(p)}. El precio final depende de la versión y el color.`;
+ [['qpago',Q.pago],['qplazo',String(Q.plazo)]].forEach(([id,v])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)));
+ const col=$('qcol').value,L=[`Hola Carlos${n?', soy '+n:''}. Quiero cotizar este Volkswagen:`,'',`*${Q.m.n}* ${ver}`,`Color: ${col||'aún no lo decido'}`,
+  fin?`Pago: financiado, ${Math.round(ini*100)}% de inicial (${usd(p*ini)}) a ${Q.plazo} meses`:'Pago: al contado',
+  fin?`Cuota aproximada que vi en tu página: ${usd(cuota(p,ini,Q.plazo))} al mes`:`Precio de lista que vi en tu página: desde ${usd(p)}`];
+ if(tel)L.push('Mi celular: '+tel);if($('qtd').checked)L.push('También quiero agendar una prueba de manejo.');
+ L.push('',fin?'Sé que la cuota es aproximada; quiero el cálculo exacto.':'Quiero el precio final y los colores disponibles.');
+ $('qsend').href=wa(L.join('\n'))};
+/* colours offered: the ones the dealer lists for that version, or the photographed ones when it lists none */
+const qcols=keep=>{const v=Q.m.v[+$('qver').value||0],l=(v[2]&&v[2].length?v[2]:[...new Set(Q.m.c.filter(c=>!c.e).map(c=>c.n))]).slice(),cur=keep||$('qcol').value;
+ if(keep&&!l.includes(keep))l.push(keep);
+ $('qcol').innerHTML='<option value="">Aún no lo decido</option>'+l.map(c=>`<option>${esc(c)}</option>`).join('');$('qcol').value=l.includes(cur)?cur:''};
+/* pre: the visitor came from a car they were looking at, so carry over the colour (and its version) they picked */
+const qset=(slug,pre)=>{Q.m=M.find(m=>m.slug===slug)||M[0];$('qmodel').value=Q.m.slug;$('qver').innerHTML=Q.m.v.map((a,i)=>`<option value="${i}">${esc(a[0])}</option>`).join('');$('qcol').innerHTML='';
+ let col='';if(pre&&Q.m.ci!=null){const c=Q.m.c[Q.m.ci],vi=c.e?Q.m.v.findIndex(a=>a[0].toLowerCase().startsWith(c.n.toLowerCase())):Q.m.v.findIndex(a=>(a[2]||[]).includes(c.n));if(vi>=0)$('qver').value=vi;if(!c.e)col=c.n}
+ qcols(col);qcalc()};
+$('qmodel').addEventListener('change',e=>qset(e.target.value));
+$('qver').addEventListener('change',()=>{qcols();qcalc()});
+['qcol','qini','qnom','qtel','qtd'].forEach(id=>$(id).addEventListener('input',qcalc));
+$('qpago').addEventListener('click',e=>{const b=e.target.closest('button');if(b){Q.pago=b.dataset.v;qcalc()}});
+$('qplazo').addEventListener('click',e=>{const b=e.target.closest('button');if(b){Q.plazo=+b.dataset.v;qcalc()}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-q]');if(a)qset(a.dataset.q,true)});
+
+QOK=true;qset('tiguan');route();upd();
+if('IntersectionObserver' in window){const on=new Set(),t=(e,k)=>{e.isIntersecting?on.add(k):on.delete(k);document.body.classList.toggle('inq',on.size>0)};
+ new IntersectionObserver(e=>t(e[0],'q'),{rootMargin:'-22% 0px -22% 0px'}).observe($('cotizar'));new IntersectionObserver(e=>t(e[0],'f')).observe($('contacto'))}
+}
+</script>
+
+</body></html>
