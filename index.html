@@ -26,11 +26,11 @@
 @font-face{font-family:Archivo;font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(fonts/archivo.woff2) format("woff2")}</style>
 <style>
 /* VOICE a private showroom after hours: black, quiet, first person, few words
-   IDEA you walk the hall; each car waits under its own spotlight with its name lettered on the wall
-   PICTURE the dealer's own photos of each unit, cut out untouched, standing on a black mirror floor
+   IDEA you are standing in the real Perumotor showroom; each car rolls in and stops under the «Bienvenidos a Volkswagen» wall
+   PICTURE the dealer's own photo of the showroom (straightened, cleaned, never repainted) and its own photos of each unit, cut out untouched
    COLOUR pure black, warm white ink #f4f1ea, hairlines #26262a; WhatsApp green only on the WhatsApp action
    TYPE Archivo: wide and semibold for names, prices and titles; regular width for everything you operate
-   LAYOUT laptop: car left under the light, name and price set on the wall at right; phone: car, then text */
+   LAYOUT laptop: car centred under the sign, name and price on a black stand at left; phone: showroom and car, then text */
 :root{color-scheme:dark;--bg:#000;--p1:#0b0b0c;--p2:#121214;--line:#26262a;--ink:#f4f1ea;--mut:#98958e;--wa:#25d366;--serif:"Archivo","Arial Narrow",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
@@ -399,6 +399,88 @@ footer details p{margin:10px 0 0;max-width:100ch}
  .fic .fab{display:none}
 }
 @media (prefers-reduced-motion:reduce){.disc b{animation:none}}
+
+/* ===== the real showroom =====
+   The photo is a 1454 x 720 canvas: sign centre x=718, sign y=219.5 to 307, wall meets floor y=494.5.
+   --u is one canvas unit on screen; --ix/--iy place the canvas; --by is the floor line the cars stand on.
+   Everything that must sit on the floor uses the same values, so the car never floats. */
+:root{--hh:65px;--by:640;
+ --u:max(calc(100cqw/1454),calc(100cqh/720));
+ --iy:calc(100cqh - 720*var(--u));
+ --ix:clamp(calc(100cqw - 1454*var(--u)),calc(56cqw - 718*var(--u)),0px);
+ --cw:min(calc(600*var(--u)),46cqw);
+ --us:calc(100cqw/690);--sy:calc(100cqh - 696*var(--us));--sb:calc(28*var(--us))}
+.scene{position:relative;margin-top:calc(var(--hh)*-1);background:#000}
+.store{position:sticky;top:0;height:100svh;overflow:hidden;container-type:size;pointer-events:none;background:#000}
+.store img{position:absolute;left:var(--ix);top:var(--iy);width:calc(1454*var(--u));height:calc(720*var(--u));max-width:none}
+.store .b,.store .dim{opacity:calc(1 - var(--hp,0)*2.3)}
+.store .dim{position:absolute;inset:0;background:rgba(0,0,0,.56)}
+.store .fade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 15%,transparent 88%,rgba(0,0,0,.22)),linear-gradient(0deg,rgba(0,0,0,.42),transparent 96px)}
+.hero,.hall{position:relative;z-index:1}
+.hero{min-height:max(600px,100svh);margin-top:-100svh;padding-top:var(--hh);overflow-x:clip}
+.htxt{text-shadow:0 1px 22px rgba(0,0,0,.55)}
+.lg{opacity:calc(1 - var(--hp,0)*2.6)}
+.lg.l{transform:translate(calc(var(--hp,0)*-26vw),calc(var(--hp,0)*100vh))}.lg.r{transform:translate(calc(var(--hp,0)*26vw),calc(var(--hp,0)*100vh))}
+.view{container-type:size;overflow:hidden}
+.bk{display:none}
+/* the car stands on the floor line and never grows into the sign above it */
+.bay .carw{left:calc(var(--ix) + 718*var(--u));top:calc(var(--iy) + var(--by)*var(--u));bottom:auto;width:var(--cw);aspect-ratio:1.85;transform:translate(calc(-50% + var(--d,0)*-6vw),-100%) scale(calc(1 - var(--a,0)*.08))}
+.bay .carw>img{width:auto;height:auto;max-width:calc(100%*var(--k,1));max-height:calc((var(--by) - 313)*var(--u))}
+.mstage .carw>img{width:auto;height:auto;max-width:calc(100%*var(--k,1));max-height:calc(355*var(--us))}
+.carw::after{display:block;left:calc(50% - 44%*var(--k,1));right:calc(50% - 44%*var(--k,1));bottom:-6.5%;height:18%;background:radial-gradient(closest-side,rgba(0,0,0,.66),rgba(0,0,0,.36) 42%,rgba(0,0,0,.12) 74%,transparent);mix-blend-mode:multiply;opacity:var(--op)}
+.carw>.refl{opacity:calc(.09*var(--op));filter:blur(1.5px)}
+.info{translate:calc(var(--d,0)*-100cqw) 0;visibility:hidden}
+.bay.cur .info{visibility:visible}
+.hud{bottom:10px;padding:4px;gap:6px;background:rgba(0,0,0,.82);border:1px solid var(--line);border-radius:999px}
+.hud .ico{width:40px;height:40px;border-color:transparent}
+.hud div{padding-bottom:3px}
+.tabs{background:rgba(0,0,0,.82)}
+@media (min-width:901px){
+ .info{left:max(4vw,16px);right:auto;bottom:calc(100cqh - var(--iy) - 628*var(--u));width:min(330px,25cqw);padding:24px 24px 22px;background:#000;border:1px solid var(--line)}
+ .info h3{font-size:clamp(30px,2.9vw,42px)}
+ .info .price{font-size:clamp(20px,1.9vw,26px)}
+}
+@media (max-width:900px){
+ /* phone and tablet: showroom on top with the sign just under the header, the text block below has a fixed height */
+ :root{--ih:244px;--top:calc(var(--hh) + 62px);--by:690;
+  --u:max(calc(100cqw/1454),min(calc(100cqw/500),calc((100cqh - var(--top) - var(--ih) + 20px)/470.5)));--iy:calc(var(--top) - 219.5*var(--u));--ix:clamp(calc(100cqw - 1454*var(--u)),calc(50cqw - 718*var(--u)),0px);--cw:min(calc(570*var(--u)),96cqw);
+  --us:calc(100cqw/560);--sy:calc(100cqh - 700*var(--us));--sb:calc(28*var(--us))}
+ .store .fade{background:linear-gradient(180deg,transparent calc(var(--iy) + 660*var(--u)),#000 calc(var(--iy) + 719*var(--u)))}
+ .bay .carw{aspect-ratio:1.5}
+ .bay .carw>img,.mstage .carw>img{max-width:100%}
+ .info{height:var(--ih);padding:30px 16px 14px;gap:8px;align-content:start;background:linear-gradient(transparent,rgba(0,0,0,.84) 30px,#000 72px)}
+ .info h3{font-size:26px;line-height:1.12;padding-right:150px}.info .cn{display:none}
+ .info .price{font-size:19px;padding-top:8px}.info .price small{font-size:13px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .info .sw{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.info .sw::-webkit-scrollbar{display:none}.info .sw button{flex:none}
+ .hud{left:auto;right:10px;transform:none;width:auto;bottom:calc(var(--ih) - 67px);gap:2px;padding:2px}
+ .hud div{font-size:13px;padding:0 4px;white-space:nowrap}.hud div b,.hud .bar{display:none}
+ .hero{min-height:calc(max(640px,100svh - var(--hh)) + var(--hh))}
+}
+@media (max-width:640px){
+ :root{--top:calc(var(--hh) + 8px)}
+ .tabs{display:none}
+}
+@media (max-width:900px){.inh .fab{opacity:0;pointer-events:none;transform:translateY(14px)}}
+/* a phone held sideways: the laptop arrangement, compact */
+@media (max-width:900px) and (orientation:landscape) and (max-height:520px){
+ :root{--by:650;--u:max(calc(100cqw/1454),calc(100cqh/720));--iy:calc(100cqh - 720*var(--u));--ix:clamp(calc(100cqw - 1454*var(--u)),calc(66cqw - 718*var(--u)),0px);--cw:min(calc(600*var(--u)),52cqw)}
+ .store .fade{background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 15%)}
+ .info{left:12px;right:auto;bottom:10px;width:min(300px,40cqw);height:auto;padding:14px 16px;background:#000;border:1px solid var(--line)}
+ .info h3{padding-right:0}.hud{bottom:10px}.tabs{display:none}
+}
+/* without motion the bays are stacked, so each one carries its own piece of the showroom */
+.flat .view{container-type:normal;overflow:visible}
+.flat .bay{container-type:size;height:640px;min-height:0}
+.flat .bk,.mstage .bk{display:block;position:absolute;inset:0;background:url(fotos/tienda.webp) no-repeat}
+.flat .bk{background-position:var(--ix) var(--iy);background-size:calc(1454*var(--u)) calc(720*var(--u))}
+.flat .info{visibility:visible;translate:none}
+/* model page: the same wall behind the car you turn */
+.mstage{container-type:size;background:#000;overflow:hidden}
+.mstage .bk{background-position:calc(50cqw - 718*var(--us)) var(--sy);background-size:calc(1454*var(--us)) calc(720*var(--us))}
+.mstage .bk::after{content:"";position:absolute;inset:auto 0 0 0;height:22%;background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
+.mstage .carw{bottom:var(--sb);width:94%}
+@media (max-width:900px){.mstage .carw{width:100%;bottom:var(--sb)}}
+@supports not (width:1cqw){:root{--u:max(calc(100vw/1454),calc(100vh/720));--iy:calc(100vh - 720*var(--u));--ix:min(0px,calc(50vw - 718*var(--u)));--cw:min(calc(600*var(--u)),46vw)}.info{translate:calc(var(--d,0)*-100vw) 0}.mstage .bk{background-position:50% 78%;background-size:230% auto}.mstage .carw{bottom:6%}}
 </style>
 </head>
 <body class="pre">
@@ -427,8 +509,9 @@ footer details p{margin:10px 0 0;max-width:100ch}
 </header>
 
 <main id="home">
-  <section class="hero room" id="inicio">
-    <div class="spot"></div><div class="lights l1"></div><svg class="persp" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 64L-30 100M50 64L8 100M50 64L32 100M50 64L68 100M50 64L92 100M50 64L130 100"/></svg>
+  <div class="scene">
+  <div class="store" aria-hidden="true"><img src="fotos/tienda.webp" alt="" width="2908" height="1440" decoding="async"><img class="b" src="fotos/tienda-b.webp" alt="" width="364" height="180"><i class="dim"></i><i class="fade"></i></div>
+  <section class="hero" id="inicio">
     <div class="lg l"><a class="lu c" href="#jetta" data-ci="0" style="--k:0.92"><img src="fotos/jetta-2.webp" alt="Volkswagen Jetta" width="1500" height="1040"><img class="refl" src="fotos/jetta-2.webp" alt="" aria-hidden="true"></a><a class="lu b" href="#polo" data-ci="0" style="--k:0.90"><img src="fotos/polo-4.webp" alt="Volkswagen Polo" width="1306" height="930"><img class="refl" src="fotos/polo-4.webp" alt="" aria-hidden="true"></a><a class="lu a" href="#nivus" data-ci="0" style="--k:1.03"><img src="fotos/nivus-4.webp" alt="Volkswagen Nivus" width="1500" height="938"><img class="refl" src="fotos/nivus-4.webp" alt="" aria-hidden="true"></a></div>
     <div class="lg r"><a class="lu c" href="#amarok" data-ci="1" style="--k:1.04"><img src="fotos/amarok-8.webp" alt="Volkswagen Amarok" width="1183" height="689"><img class="refl" src="fotos/amarok-8.webp" alt="" aria-hidden="true"></a><a class="lu b" href="#tera" data-ci="1" style="--k:1.04"><img src="fotos/tera-6.webp" alt="Volkswagen Tera" width="1118" height="678"><img class="refl" src="fotos/tera-6.webp" alt="" aria-hidden="true"></a><a class="lu a" href="#tiguan" data-ci="0" style="--k:0.95"><img src="fotos/tiguan-1.webp" alt="Volkswagen Tiguan" width="1168" height="788"><img class="refl" src="fotos/tiguan-1.webp" alt="" aria-hidden="true"></a></div>
     <div class="wrap">
@@ -443,14 +526,13 @@ footer details p{margin:10px 0 0;max-width:100ch}
   </section>
 
   <section class="hall" id="modelos" aria-label="Showroom: modelos Volkswagen">
-    <div class="view room" id="view">
-      <div class="lights l1"></div><div class="lights l2"></div><div class="tiles"></div>
+    <div class="view" id="view">
       <div class="track" id="track"></div>
-      <div id="pillars"></div>
       <div class="tabs" id="tabs" role="group" aria-label="Zonas del showroom"></div>
       <div class="hud"><button type="button" class="ico" id="prev" aria-label="Auto anterior"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><div><span id="hudt"></span><span class="bar"><i></i></span></div><button type="button" class="ico" id="next" aria-label="Auto siguiente"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button></div>
     </div>
   </section>
+  </div>
 
   <section class="band wrap plist" id="precios">
     <h2>Lista de precios</h2>
@@ -584,29 +666,26 @@ const setCar=(w,m,ci,fi,d)=>{const f=FR(m,ci,fi),a=w.children[0],b=w.children[1]
 const cnm=c=>`${c.e?'Versión':'Color'}: <b>${esc(c.n)}</b>`;
 const sw=m=>`<div class="colr"><p class="cn">${cnm(m.c[m.ci||0])}</p><div class="sw" role="group" aria-label="Colores con foto real">${m.c.map((c,i)=>`<button type="button" data-ci="${i}"${i===(m.ci||0)?' class="on"':''} style="--c:${c.x}" aria-label="${esc(c.n)}" aria-pressed="${i===(m.ci||0)}" title="${esc(c.n)}"></button>`).join('')}</div></div>`;
 const waM=m=>{const c=m.c[m.ci||0];return wa(`Hola Carlos, me interesa el Volkswagen ${m.n} ${c.e?'versión':'en color'} ${c.n}. ¿Me das precio y disponibilidad?`)};
-const carw=(m,lazy)=>{const f=FR(m,m.ci||0),l=lazy?' loading="lazy"':'';return`<div class="carw" style="--k:${kf(f[1])}"><img src="${SRC(f)}" alt="Volkswagen ${esc(m.n)} ${esc(m.c[m.ci||0].n)}"${l}><img class="refl" src="${SRC(f)}" alt="" aria-hidden="true"${l}><i class="disc"><b></b></i></div>`};
+const carw=(m,lazy)=>{const f=FR(m,m.ci||0),l=lazy?' loading="lazy"':'';return`<div class="carw" style="--k:${kf(f[1])}"><img src="${SRC(f)}" alt="Volkswagen ${esc(m.n)} ${esc(m.c[m.ci||0].n)}"${l}><img class="refl" src="${SRC(f)}" alt="" aria-hidden="true"${l}></div>`};
 /* hall */
 const track=$('track'),view=$('view'),hall=$('modelos');
 track.style.width=N*100+'%';
 track.innerHTML=M.map(m=>{const z=Z.find(x=>x[0]===m.cat),l=M.filter(x=>x.cat===m.cat),k=l.indexOf(m);
- return`<article class="bay" data-m="${m.slug}" style="flex:0 0 ${100/N}%"><div class="spot"></div>${k===0?`<div class="zsign"><b>${z[1]}</b><span>${l.length} modelos</span></div>`:''}<span class="sign" aria-hidden="true">${esc(m.n)}</span>${carw(m,M.indexOf(m)>0)}
+ return`<article class="bay" data-m="${m.slug}" style="flex:0 0 ${100/N}%"><i class="bk"></i>${carw(m,M.indexOf(m)>0)}
  <div class="info"><p class="lab">${z[1]}, ${k+1} de ${l.length}</p><h3>${esc(m.n)}</h3><p class="mut">${esc(m.t)}</p><div class="price">Desde ${usd(m.p)}<small>${pen(m.p)} aprox. Cuota aprox. desde ${usd(cuota(m.p))} al mes</small></div>${sw(m)}
  <div class="cta"><a class="btn wa wam" target="_blank" rel="noopener" href="${waM(m)}">${WAI}Consultar</a><a class="lnk" href="#${m.slug}">Ver ficha</a></div></div></article>`}).join('');
 const bays=[...track.children];
-$('pillars').innerHTML=M.slice(1).map(()=>'<i class="pillar"></i>').join('');
-const pillars=[...$('pillars').children];
 $('tabs').innerHTML=Z.map(z=>`<button type="button" data-z="${z[0]}">${z[1]}</button>`).join('');
 let CUR=-1,tick=false;
 const span=()=>hall.offsetHeight-innerHeight;
 const setCur=i=>{if(i===CUR)return;CUR=i;const m=M[i];
- bays.forEach((b,k)=>b.classList.toggle('cur',k===i));$('hudt').innerHTML=`<b>${esc(m.n)}</b>, ${i+1} de ${N}`;
+ bays.forEach((b,k)=>b.classList.toggle('cur',k===i));$('hudt').innerHTML=`<b>${esc(m.n)}, </b>${i+1} de ${N}`;
  $('tabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.z===m.cat))};
 const upd=()=>{tick=false;document.documentElement.style.setProperty('--hp',Math.min(1,scrollY/innerHeight).toFixed(3));
  if(reduce||$('home').hidden)return;
  const p=Math.min(1,Math.max(0,-hall.getBoundingClientRect().top/span())),x=p*(N-1),W=view.clientWidth;
  track.style.transform=`translate3d(${(-x/N*100).toFixed(3)}%,0,0)`;view.style.setProperty('--x',x.toFixed(3));view.style.setProperty('--p',p.toFixed(4));
  bays.forEach((b,i)=>{const d=i-x;if(Math.abs(d)<1.6){b.style.setProperty('--d',d.toFixed(3));b.style.setProperty('--a',Math.min(1,Math.abs(d)).toFixed(3))}});
- pillars.forEach((el,i)=>{el.style.transform=`translate3d(${(W/2+(i+.5-x)*W*1.45).toFixed(1)}px,0,0)`});
  setCur(Math.round(x))};
 let raf=0,auto=false,idle=0,lastY=scrollY,dir=1,wasIn=false,touching=false;
 const clampI=i=>Math.max(0,Math.min(N-1,i));
@@ -627,6 +706,9 @@ addEventListener('scroll',()=>{const y=scrollY;if(auto){lastY=y;return}if(y!==la
 if(reduce){hall.classList.add('flat');setCur(0)}else hall.style.height=`calc(${(N-1)*62}vh + 100svh)`;
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
 addEventListener('resize',upd);
+/* the showroom is laid out from the real header height */
+new IntersectionObserver(e=>document.body.classList.toggle('inh',e[0].isIntersecting),{rootMargin:'-45% 0px -45% 0px'}).observe(hall);
+const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');setHH();addEventListener('resize',setHH);
 $('prev').addEventListener('click',()=>jump(CUR-1));$('next').addEventListener('click',()=>jump(CUR+1));
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(b)jump(M.findIndex(m=>m.cat===b.dataset.z))});
 
@@ -671,7 +753,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.sw button');if(
 addEventListener('keydown',e=>{if(e.key==='Escape')$('lb').hidden=true});
 const showModel=m=>{const i=M.indexOf(m),pv=M[(i+N-1)%N],nx=M[(i+1)%N],z=Z.find(x=>x[0]===m.cat);
  $('mview').innerHTML=`<a class="back" href="#modelos">← Volver al showroom</a>
- <div class="mgrid" data-m="${m.slug}"><div class="mleft"><div class="mstage room" id="stage" tabindex="0" role="group" aria-label="Fotos reales del ${esc(m.n)} por ángulos"><div class="spot"></div><div class="lights l1"></div><span class="sign" aria-hidden="true">${esc(m.n)}</span>${carw(m)}
+ <div class="mgrid" data-m="${m.slug}"><div class="mleft"><div class="mstage" id="stage" tabindex="0" role="group" aria-label="Fotos reales del ${esc(m.n)} por ángulos, en el showroom"><i class="bk"></i>${carw(m)}
  <button type="button" class="ico spb l" id="spl" aria-label="Ángulo anterior"><svg viewBox="0 0 24 24"><path d="M14 6l-6 6 6 6"/></svg></button><button type="button" class="ico spb r" id="spr" aria-label="Ángulo siguiente"><svg viewBox="0 0 24 24"><path d="M10 6l6 6-6 6"/></svg></button>
  <div class="spbar"><span id="spn"></span><span class="dots" id="spd"></span><span class="sph" id="sph">Arrastra para girar</span></div></div>
  <p class="spv" id="spv"></p>${sw(m)}</div>
